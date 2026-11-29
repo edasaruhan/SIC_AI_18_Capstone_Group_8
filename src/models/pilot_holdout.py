@@ -64,11 +64,12 @@ def summarize(scores, labels, threshold):
             "f1_yes": 2 * tp / (2 * tp + fp + fn) if labels.any() else None}
 
 
-def evaluate(frozen, original, new, model_dir, consent_start_ms=None):
+def evaluate(frozen, original, new, model_dir, consent_start_ms=None, *, confirmed_same_participant=False):
     if {name: sha256(blob).hexdigest() for name, blob in original.items()} != frozen["calibration_source_sha256"]:
         raise ValueError("Calibration ZIP does not match the frozen record")
     baseline, manifest = json.loads(original["manifest.json"]), json.loads(new["manifest.json"])
-    if baseline["participant_id"] != manifest["participant_id"]:
+    matching_id = baseline["participant_id"] == manifest["participant_id"]
+    if not matching_id and not confirmed_same_participant:
         raise ValueError("Participant IDs differ. Verify continuity before combining exports.")
     if (manifest["schema_version"], manifest["feature_version"], manifest["time_unit"]) != (1, "v1", "utc_epoch_ms"):
         raise ValueError("Unsupported pilot export schema")
@@ -88,6 +89,7 @@ def evaluate(frozen, original, new, model_dir, consent_start_ms=None):
     retrospective_pairs = int(pairs.input_start_ms.lt(frozen_at_ms).sum())
     result = {
         "app_version": manifest["app_version"],
+        "participant_link": "matching_export_id" if matching_id else "confirmed_outside_export",
         "matched": len(pairs),
         "yes": int(pairs.answer.eq("YES").sum()),
         "no": int(pairs.answer.eq("NO").sum()),
@@ -120,9 +122,12 @@ def main():
     parser.add_argument("--frozen", type=Path, default=Path("data/processed/pilot_threshold/calibration.json"))
     parser.add_argument("--model-dir", type=Path, default=Path("models/mobile/dataset_v1-xgboost-fold-1-v1"))
     parser.add_argument("--consent-start-ms", type=int)
+    parser.add_argument("--confirmed-same-participant", action="store_true",
+                        help="Allow different export IDs only when the participant's continuity is confirmed separately.")
     args = parser.parse_args()
     result = evaluate(json.loads(args.frozen.read_text()), read_export(args.calibration_export),
-                      read_export(args.new_export), args.model_dir, args.consent_start_ms)
+                      read_export(args.new_export), args.model_dir, args.consent_start_ms,
+                      confirmed_same_participant=args.confirmed_same_participant)
     print(json.dumps(result, indent=2, allow_nan=False))
 
 

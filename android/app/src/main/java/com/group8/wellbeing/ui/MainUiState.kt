@@ -79,6 +79,8 @@ data class MainUiState(
     val usagePermissionState: UsagePermissionState = UsagePermissionState.REQUIRED,
     val notificationPermissionState: NotificationPermissionState = NotificationPermissionState.NOT_REQUIRED,
     val remindersEnabled: Boolean = false,
+    val personalizationEnabled: Boolean = false,
+    val personalThresholdText: String? = null,
     val pausedByUser: Boolean = false,
     val backgroundWorkScheduled: Boolean = false,
     val showDeleteDialog: Boolean = false,

@@ -28,7 +28,7 @@ Yerel paket `models/mobile/dataset_v1-xgboost-fold-1-v1/` altında. Sürüm `dat
 - `AppConfig.FEATURE_SCHEMA_VERSION` değeri `v1`. ONNX girdisi `features`, `float32[batch, 7]`; tek pencere için `[1, 7]`. Grafiğe ham değerler verilir. Ön işleme grafikte bir kez uygulanır.
 - Fold_1 medyanları özellik sırasında `[3.771499991416931, 0, 3.6449999809265137, 0, 72.8970000743866, 12, 3]`. `SimpleImputer(add_indicator=True, keep_empty_features=True)` bu eğitimde gösterge sütunu öğrenmedi. Grafik NaN değerleri medyanla doldurur. Dönüştürücü, öğrenilmiş göstergeler varsa eski eksiklik maskesini aynı indis sırasıyla sona ekler. Ölçekleme uygulanmaz.
 - Golden örneklerindeki JSON `null`, ONNX tensöründe IEEE NaN olarak beslenir. Bu örnekler modelin doğrudan girişini sınar. Uygulamanın canlı `PredictionRunner` akışı sonlu, sınırlar içindeki vektörleri ve yeterli gözlem kalitesini ister.
-- `positive_score`, pencere başına tek `float32` değer verir. Anlamı `predict_proba[:, 1]`, yani sonraki 30 dakikanın `y_next_any` davranışsal proxy skoru. Pozitif karar `score >= 0.25`. `Predictor.predictRawScore` bu skoru döndürür ve `PredictionRunner` eşiği uygular.
+- `positive_score`, pencere başına tek `float32` değer verir. Anlamı `predict_proba[:, 1]`, yani sonraki 30 dakikanın `y_next_any` davranışsal proxy skoru. Genel pozitif karar `score >= 0.25`. `Predictor.predictRawScore` skoru döndürür ve `PredictionRunner` geçerli eşiği uygular. `0.8.2` sürümünde uygun yeni tahminlere isteğe bağlı günlük kişisel eşik uygulanabilir. [Günlük kişisel eşik](../android/README.md#günlük-kişisel-eşik)
 
 ## Üretim ve doğrulama
 

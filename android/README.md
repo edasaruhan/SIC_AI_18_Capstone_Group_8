@@ -65,6 +65,19 @@ T20, sentetik golden örnekleri yalnızca test APK'sına alır. Python skorları
 
 Pixel 8 API 37 ARM64 üzerinde 40 birim ve 5 emülatör testi geçti. [Bildirim entegrasyon testi](app/src/androidTest/java/com/group8/wellbeing/inference/ReminderDeliveryTest.kt), Kullanım Erişimi ve bildirim izni verilmiş test profiliyle çalışır. Gerçek ONNX modelinin zamanında pozitif tahmini Android bildirim yöneticisinde tek bildirim oluşturdu. Gecikmeli ve kapalı ayar senaryolarında bildirim bastırıldı. Aynı imzalı önceki XGBoost APK'sı üzerine güncellemede onam, Kullanım Erişimi ve Room kayıtları korundu.
 
+### Günlük kişisel eşik
+
+`0.8.2-daily-threshold` sürümünde **Durum → Geri bildirimle kişiselleştirme** isteğe bağlıdır ve ilk kurulumda kapalıdır. Açıkken uygulama yerel gün sınırından sonraki ilk uygun arka plan toplamasında veya Durum ekranı açıldığında yeni günlük eşiği hesaplar. Geçmiş tahminler kaydedildikleri eşikte kalır. İşin başlama anı Android zamanlamasına bağlıdır. [WorkManager periyodik işler](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work#schedule_periodic_work).
+
+- Son 30 gün içinden onam sonrasındaki yeterli kaliteye sahip, hedef dönemi bitmeden kaydedilmiş model skorları kullanılır. Her skor sonraki pencerenin açık Evet/Hayır yanıtıyla eşlenir. Yanıt ve varsa son düzenlemesi yerel gün sınırından önce verilmiş olmalıdır.
+- En az 12 uygun yanıt ve her sınıftan en az 3 örnek gerekir. Aday eşik `0.05–0.95` ızgarasında Evet sınıfı F1 ile seçilir. Genel eşiği geçmeyen adayda veya yeterli veri bulunmadığında genel eşik kullanılır.
+- Kişisel pay, `n = 2 × min(Evet, Hayır)` için `min(0.75, n / (n + 24))` olarak hesaplanır. Aday eşik bu payla genel eşiğe karıştırılır. Kişisel ayarlama günde en fazla `0.05` hareket eder. Fit girdileri aynıysa yeni hareket uygulanmaz. Genel değere güvenli dönüş ve ayarı kapatma hemen uygulanır.
+- XGBoost skorları, veri dışa aktarımı ve Room şeması korunur. Cihazda tutulan kişisel eşik ve ayar **Tüm Yerel Verileri Sil** işlemiyle temizlenir. Bu tasarım varsayılanları pilot verisinden optimize edilmedi.
+
+Pixel 8 API 37 ARM64 üzerinde `0.8.0 → 0.8.2` yerinde güncellemesi, onamı, Kullanım Erişimi'ni ve Room'daki olay, pencere, tahmin ve geri bildirim kayıtlarını korudu. Durum ekranında kişiselleştirme varsayılan olarak kapalıydı. Açık seçim yeniden başlatmada korundu ve anahtar kapatılınca günlük eşik kaydı temizlendi.
+
+Aynı emülatörde Durum ekranı kapalıyken `0.8.2` APK'sının periyodik WorkManager işi Android JobScheduler üzerinden kontrollü olarak tetiklendi. İş, önceki günden 3 Evet ve 9 Hayır içeren sentetik geçmişle eşiği `0.25`'ten `0.30`'a çıkardı. Yerel gece yarısından sonra verilen yanıt sonraki günün değerlendirmesine kaldı. Fiziksel cihazda kendiliğinden çalışma zamanı henüz ölçülmedi.
+
 ## İzinler ve gizlilik sınırları
 
 - `android.permission.PACKAGE_USAGE_STATS` manifestte tanımlıdır; ancak tek başına erişim vermez, M02 ile sistem ayarlarından kullanıcı izni ve ayrı onam akışı eklenecektir.

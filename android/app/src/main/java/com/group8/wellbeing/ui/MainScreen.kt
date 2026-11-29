@@ -52,6 +52,7 @@ fun MainScreen(
     onOpenAppDetailsSettings: () -> Unit,
     onRequestNotificationPermission: () -> Unit,
     onSetRemindersEnabled: (Boolean) -> Unit,
+    onSetPersonalizationEnabled: (Boolean) -> Unit,
     onPauseCollection: () -> Unit,
     onResumeCollection: () -> Unit,
     onManualCheckClick: () -> Unit,
@@ -108,6 +109,7 @@ fun MainScreen(
                     onOpenAppDetailsSettings = onOpenAppDetailsSettings,
                     onRequestNotificationPermission = onRequestNotificationPermission,
                     onSetRemindersEnabled = onSetRemindersEnabled,
+                    onSetPersonalizationEnabled = onSetPersonalizationEnabled,
                     onPauseCollection = onPauseCollection,
                     onResumeCollection = onResumeCollection,
                     onManualCheckClick = onManualCheckClick,
@@ -258,6 +260,7 @@ private fun StatusTabContent(
     onOpenAppDetailsSettings: () -> Unit,
     onRequestNotificationPermission: () -> Unit,
     onSetRemindersEnabled: (Boolean) -> Unit,
+    onSetPersonalizationEnabled: (Boolean) -> Unit,
     onPauseCollection: () -> Unit,
     onResumeCollection: () -> Unit,
     onManualCheckClick: () -> Unit,
@@ -442,6 +445,24 @@ private fun StatusTabContent(
             checked = state.remindersEnabled,
             onCheckedChange = onSetRemindersEnabled,
             modifier = Modifier.semantics { contentDescription = "Kullanım hatırlatmaları" }
+        )
+    }
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text("Geri bildirimle kişiselleştirme", style = MaterialTheme.typography.bodyLarge)
+            state.personalThresholdText?.let {
+                Text(it, style = MaterialTheme.typography.bodySmall)
+            }
+        }
+        Switch(
+            checked = state.personalizationEnabled,
+            onCheckedChange = onSetPersonalizationEnabled,
+            modifier = Modifier.semantics { contentDescription = "Geri bildirimle kişiselleştirme" }
         )
     }
 

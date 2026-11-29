@@ -55,8 +55,8 @@ android {
         applicationId = "com.group8.wellbeing"
         minSdk = 28
         targetSdk = 37
-        versionCode = 2
-        versionName = "0.8.1-glance-fix"
+        versionCode = 3
+        versionName = "0.8.2-daily-threshold"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

@@ -18,6 +18,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import com.group8.wellbeing.data.RoomWellbeingRepository
+import com.group8.wellbeing.data.DailyPersonalization
 import com.group8.wellbeing.data.SharedPrefsControlStore
 import com.group8.wellbeing.data.local.WellbeingDatabase
 import com.group8.wellbeing.domain.ReminderUserAction
@@ -46,7 +47,8 @@ class MainActivity : ComponentActivity() {
             localDataRepository = RoomWellbeingRepository(
                 database,
                 predictorProvider = { BundledPredictor.get(appContext.assets) },
-                reminderDelivery = ReminderDelivery(appContext, database, controlStore::read)
+                reminderDelivery = ReminderDelivery(appContext, database, controlStore::read),
+                personalization = DailyPersonalization(database.wellbeingDao(), controlStore)
             ),
             collectionScheduler = WorkManagerCollectionScheduler(appContext)
         )
@@ -133,6 +135,7 @@ class MainActivity : ComponentActivity() {
                         onOpenAppDetailsSettings = { openAppDetailsSettings() },
                         onRequestNotificationPermission = { requestNotificationPermission() },
                         onSetRemindersEnabled = { viewModel.setRemindersEnabled(it) },
+                        onSetPersonalizationEnabled = { viewModel.setPersonalizationEnabled(it) },
                         onPauseCollection = { viewModel.pauseCollection() },
                         onResumeCollection = { viewModel.resumeCollection() },
                         onManualCheckClick = {

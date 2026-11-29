@@ -1,10 +1,8 @@
 # Takvim
 
-**11 Kasım 2026 gerçekleşme notu:** V1 üzerinde genel model karşılaştırması tamamlandı; kişiselleştirme, SHAP, nihai model seçimi ve mobil dışa aktarım tamamlanmadı. Aşağıdaki tarihler özgün hedeflerdir; geçmiş kontrol noktaları tamamlanmış iş anlamına gelmez. Güncel kanıtlar [model geliştirme planındadır](model_development_plan.md).
+**Güncel final sunumu 1 Aralık 2026.** Final demosu için Android prototipi `0.8.2` hazır. Doğrulanan işler ve açık araştırma başlıkları [model geliştirme planında](model_development_plan.md) yer alır.
 
-**Hedef teslim/final sunum: 27 Kasım 2026.**
-
-Aşağıdaki tarihler [uygulama planındaki](concept_note_implementation_plan.pdf) özgün takvimdir. 29 Ekim 2026 itibarıyla uygulamaya başlanmamıştır; tarihlerin geçmiş olması işlerin tamamlandığını göstermez. Bu dosya yeni bir takvim kararı içermez; başlangıç işlerinin durumu ekip ilerledikçe güncellenir.
+Aşağıdaki tarihler [uygulama planındaki](concept_note_implementation_plan.pdf) özgün proje hedeflerini gösterir.
 
 ## Kaynak plandaki aşamalar
 
@@ -19,7 +17,7 @@ Aşağıdaki tarihler [uygulama planındaki](concept_note_implementation_plan.pd
 | 18–26 Kasım | Rapor ve sunum hazırlığı | Tam taslak ve ekip provası |
 | 27 Kasım | Final | Teslim/final sunum |
 
-## Yaklaşan kontrol noktaları
+## Özgün kontrol noktaları
 
 - **4 Kasım:** Başlangıç ve genel modellerin aynı değerlendirme düzeninde karşılaştırılması.
 - **10 Kasım:** Üç model yaklaşımının değerlendirilmesi; model seçimi ve dışa aktarımı.

@@ -16,6 +16,7 @@ import com.group8.wellbeing.domain.FeedbackResponseStatus
 import com.group8.wellbeing.domain.QualityIssueInterval
 import com.group8.wellbeing.domain.WindowQualityReason
 import com.group8.wellbeing.inference.DisabledPredictor
+import com.group8.wellbeing.inference.PersonalThresholdFit
 import com.group8.wellbeing.inference.PredictionOutcome
 import com.group8.wellbeing.inference.PredictionRunner
 import com.group8.wellbeing.inference.Predictor
@@ -42,7 +43,9 @@ data class BatchPersistenceSummary(
 
 data class PredictionStatus(
     val modelVersion: String? = null,
-    val latest: PredictionEntity? = null
+    val latest: PredictionEntity? = null,
+    val generalThreshold: Double? = null,
+    val dailyFit: PersonalThresholdFit? = null
 )
 
 interface LocalDataRepository {
@@ -80,7 +83,8 @@ class RoomWellbeingRepository(
     private val database: WellbeingDatabase,
     private val predictorProvider: () -> Predictor = { DisabledPredictor },
     private val nowMsProvider: () -> Long = System::currentTimeMillis,
-    private val reminderDelivery: ReminderDelivery? = null
+    private val reminderDelivery: ReminderDelivery? = null,
+    private val personalization: DailyPersonalization? = null
 ) : LocalDataRepository {
     private val dao = database.wellbeingDao()
 
@@ -110,8 +114,13 @@ class RoomWellbeingRepository(
     override suspend fun readPredictionStatus(participantId: String): PredictionStatus {
         val predictor = predictorProvider()
         if (!predictor.isReady || !predictor.metadata.isRealModel) return PredictionStatus()
-        val version = predictor.metadata.modelVersion
-        return PredictionStatus(version, dao.getLatestPrediction(participantId, version))
+        val metadata = predictor.metadata
+        return database.withTransaction {
+            val dailyFit = personalization
+                ?.refresh(participantId, metadata, nowMsProvider(), ZoneId.systemDefault())?.fit
+            PredictionStatus(metadata.modelVersion, dao.getLatestPrediction(participantId, metadata.modelVersion),
+                metadata.decisionThreshold, dailyFit)
+        }
     }
 
     override suspend fun persistCollectionBatch(
@@ -128,6 +137,11 @@ class RoomWellbeingRepository(
             DisabledPredictor
         }
         val result = database.withTransaction {
+            val dailyThreshold = if (predictor.isReady && predictor.metadata.isRealModel) {
+                personalization?.refresh(participantId, predictor.metadata, nowMsProvider(), zoneId)
+            } else {
+                null
+            }
             val entities = batch.events.map { event ->
                 RawUsageEventEntity(
                     participantId = participantId,
@@ -254,7 +268,10 @@ class RoomWellbeingRepository(
                         qualityStatus = computed.qualityStatus,
                         targetStartMs = targetStartMs,
                         producedAtMs = producedAtMs,
-                        isReplay = producedAtMs >= targetEndMs
+                        isReplay = producedAtMs >= targetEndMs,
+                        personalThreshold = dailyThreshold?.takeIf { producedAtMs < targetEndMs }?.let {
+                            personalization?.thresholdFor(it, targetStartMs, producedAtMs, zoneId)
+                        }
                     )
                     if (outcome is PredictionOutcome.Success) {
                         dao.insertPrediction(
