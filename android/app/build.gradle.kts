@@ -56,7 +56,7 @@ android {
         minSdk = 28
         targetSdk = 37
         versionCode = 2
-        versionName = "0.8.0-m11-m12"
+        versionName = "0.8.1-glance-fix"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
