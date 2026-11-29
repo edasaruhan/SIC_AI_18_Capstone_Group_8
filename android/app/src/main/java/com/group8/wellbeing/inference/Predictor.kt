@@ -81,7 +81,8 @@ object PredictionRunner {
         qualityStatus: WindowQualityStatus,
         targetStartMs: Long,
         producedAtMs: Long,
-        isReplay: Boolean = false
+        isReplay: Boolean = false,
+        personalThreshold: Double? = null
     ): PredictionOutcome {
         if (!predictor.isReady) {
             return PredictionOutcome.Rejected(
@@ -129,7 +130,9 @@ object PredictionRunner {
             (producedAtMs - targetStartMs) > AppConfig.LIVE_PREDICTION_MAX_DELAY_MS -> PredictionMode.DELAYED
             else -> PredictionMode.LIVE
         }
-        val threshold = predictor.metadata.decisionThreshold
+        val threshold = personalThreshold?.takeIf {
+            mode in setOf(PredictionMode.LIVE, PredictionMode.DELAYED) && it in 0.0..1.0
+        } ?: predictor.metadata.decisionThreshold
         return PredictionOutcome.Success(
             score = score,
             threshold = threshold,

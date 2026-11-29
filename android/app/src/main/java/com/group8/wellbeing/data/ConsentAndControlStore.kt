@@ -2,6 +2,8 @@ package com.group8.wellbeing.data
 
 import android.content.Context
 import com.group8.wellbeing.reminders.ReminderNotifications
+import com.group8.wellbeing.inference.PersonalThresholdFit
+import org.json.JSONObject
 import java.util.UUID
 
 data class ControlSnapshot(
@@ -15,7 +17,8 @@ data class ControlSnapshot(
     val resumedAtMs: Long?,
     val backfillPausedPeriod: Boolean,
     val darkThemeEnabled: Boolean,
-    val remindersEnabled: Boolean = false
+    val remindersEnabled: Boolean = false,
+    val personalizationEnabledAtMs: Long? = null
 ) {
     val isConsentAccepted: Boolean
         get() = consentVersion != null && consentAcceptedAtMs != null && !consentDeclined
@@ -30,12 +33,15 @@ interface ControlStore {
     fun resumeCollection(resumedAtMs: Long, backfillPausedPeriod: Boolean = false): ControlSnapshot
     fun setDarkThemeEnabled(enabled: Boolean): ControlSnapshot
     fun setRemindersEnabled(enabled: Boolean): ControlSnapshot
+    fun setPersonalizationEnabled(enabled: Boolean, nowMs: Long): ControlSnapshot
     fun deleteAllLocalData(): ControlSnapshot
 }
 
-class SharedPrefsControlStore(context: Context) : ControlStore {
+class SharedPrefsControlStore internal constructor(context: Context, preferencesName: String) : ControlStore {
+    constructor(context: Context) : this(context, PREFS_NAME)
+
     private val appContext = context.applicationContext
-    private val prefs = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    private val prefs = appContext.getSharedPreferences(preferencesName, Context.MODE_PRIVATE)
 
     override fun read(): ControlSnapshot {
         val participantId = ensureParticipantId()
@@ -66,7 +72,8 @@ class SharedPrefsControlStore(context: Context) : ControlStore {
             resumedAtMs = resumedAt,
             backfillPausedPeriod = prefs.getBoolean(KEY_BACKFILL_PAUSED, false),
             darkThemeEnabled = prefs.getBoolean(KEY_DARK_THEME, true),
-            remindersEnabled = prefs.getBoolean(KEY_REMINDERS_ENABLED, false)
+            remindersEnabled = prefs.getBoolean(KEY_REMINDERS_ENABLED, false),
+            personalizationEnabledAtMs = prefs.getLong(KEY_PERSONALIZATION_ENABLED_AT, -1L).takeIf { it >= 0 }
         )
     }
 
@@ -85,6 +92,8 @@ class SharedPrefsControlStore(context: Context) : ControlStore {
         prefs.edit()
             .remove(KEY_CONSENT_VERSION)
             .remove(KEY_CONSENT_ACCEPTED_AT)
+            .remove(KEY_PERSONALIZATION_ENABLED_AT)
+            .remove(KEY_DAILY_THRESHOLD)
             .putBoolean(KEY_CONSENT_DECLINED, true)
             .apply()
         ReminderNotifications(appContext).cancel()
@@ -128,7 +137,44 @@ class SharedPrefsControlStore(context: Context) : ControlStore {
         return read()
     }
 
-    override fun deleteAllLocalData(): ControlSnapshot {
+    override fun setPersonalizationEnabled(enabled: Boolean, nowMs: Long): ControlSnapshot =
+        synchronized(personalizationLock) {
+            val current = read()
+            if (enabled && !current.isConsentAccepted) return@synchronized current
+            if (enabled == (current.personalizationEnabledAtMs != null)) return@synchronized current
+            val edit = prefs.edit().remove(KEY_DAILY_THRESHOLD)
+            if (enabled) edit.putLong(KEY_PERSONALIZATION_ENABLED_AT, nowMs)
+            else edit.remove(KEY_PERSONALIZATION_ENABLED_AT)
+            edit.apply()
+            read()
+        }
+
+    internal fun readDailyThreshold(): DailyThreshold? {
+        val raw = prefs.getString(KEY_DAILY_THRESHOLD, null) ?: return null
+        return runCatching {
+            val saved = JSONObject(raw)
+            DailyThreshold(
+                saved.getString("scope"), saved.getLong("day"), saved.getLong("cutoffMs"),
+                saved.getString("fingerprint"),
+                PersonalThresholdFit(saved.getDouble("threshold"), saved.getInt("yes"), saved.getInt("no"))
+            ).takeIf { it.fit.threshold in 0.0..1.0 }
+        }.getOrNull()
+    }
+
+    internal fun saveDailyThreshold(value: DailyThreshold, expected: ControlSnapshot): Boolean =
+        synchronized(personalizationLock) {
+            val current = read()
+            if (current.participantId != expected.participantId || !current.isConsentAccepted ||
+                current.consentAcceptedAtMs != expected.consentAcceptedAtMs ||
+                current.personalizationEnabledAtMs != expected.personalizationEnabledAtMs || current.pausedByUser
+            ) return@synchronized false
+            prefs.edit().putString(KEY_DAILY_THRESHOLD, JSONObject()
+                .put("scope", value.scope).put("day", value.day).put("cutoffMs", value.cutoffMs)
+                .put("fingerprint", value.fingerprint).put("threshold", value.fit.threshold)
+                .put("yes", value.fit.yes).put("no", value.fit.no).toString()).commit()
+        }
+
+    override fun deleteAllLocalData(): ControlSnapshot = synchronized(personalizationLock) {
         val keepDarkTheme = prefs.getBoolean(KEY_DARK_THEME, true)
         val nextParticipantId = UUID.randomUUID().toString()
         prefs.edit()
@@ -137,7 +183,7 @@ class SharedPrefsControlStore(context: Context) : ControlStore {
             .putBoolean(KEY_DARK_THEME, keepDarkTheme)
             .apply()
         ReminderNotifications(appContext).cancel()
-        return read()
+        read()
     }
 
     private fun ensureParticipantId(): String {
@@ -163,5 +209,8 @@ class SharedPrefsControlStore(context: Context) : ControlStore {
         private const val KEY_BACKFILL_PAUSED = "backfill_paused_period"
         private const val KEY_DARK_THEME = "dark_theme_enabled"
         private const val KEY_REMINDERS_ENABLED = "reminders_enabled"
+        private const val KEY_PERSONALIZATION_ENABLED_AT = "personalization_enabled_at_ms"
+        private const val KEY_DAILY_THRESHOLD = "daily_personal_threshold"
+        private val personalizationLock = Any()
     }
 }

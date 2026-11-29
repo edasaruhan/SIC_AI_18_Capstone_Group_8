@@ -6,11 +6,11 @@
 
 | Alan | Güncel kayıt |
 | --- | --- |
-| Current Stage | Aşama 7 devam ediyor. Genel model ve isteğe bağlı Android hatırlatma gönderimi Pixel 8 ARM64 emülatöründe doğrulandı. Prototip için teknik bitiş hedefi 29 Kasım, final sunumu 1 Aralık 2026. Aşama 5 henüz başlamadı. |
-| Current Task | Mevcut APK/ZIP sözleşmesiyle kısa telefon pilotu yürütülüyor. İlk dışa aktarım, sabit fold_1 XGBoost üzerinde geri bildirime göre aday karar eşiği seçmek için geçmiş veri olarak kullanıldı. |
-| Last Completed Task | Uygun girdi pencereleri sonraki pencerenin açık Evet/Hayır yanıtıyla eşlendi. Repodaki eşik listesi ve F1 eşitlik kuralıyla aday belirlendi. Seçim ve karşılaştırma kuralı yerel kayıtta sabitlendi. |
-| Next Action | Yeni ZIP geldiğinde [pilot değerlendirmesi](../src/models/pilot_holdout.py) ile kaynak sürümünü, kullanıcı eşleşmesini ve pencere kalitesini kontrol et. İlk dışa aktarımın tamamlanmasından sonra başlayan, daha önce görülmemiş girdilerde `0.25` ile sabit aday eşiğini aynı sonraki pencere yanıtlarında değerlendir. |
-| Current Blockers | Yeni ZIP ile bağımsız eşik değerlendirmesi açık. İlk ZIP'te onam zamanı dışa aktarılmadı ve çok sayıda pencere `MISSING_SESSION_START` olarak işaretli. Ağırlıklı yeniden eğitim için eşdeğer v1 proxy etiketi gerekli. Fiziksel cihazda arka plan zamanlaması ve pil etkisi açık. |
+| Current Stage | Final demosu için `0.8.2` prototipi hazır. Genel model, isteğe bağlı hatırlatmalar ve günlük eşik uyarlaması Pixel 8 ARM64 emülatöründe doğrulandı. Final sunumu 1 Aralık 2026. Üç yaklaşımın karşılaştırılması ve fiziksel cihaz doğrulaması araştırma kapsamında açık. |
+| Current Task | Final sunumunda V1 proxy sonuçlarını, telefon pilotunu ve mobil doğrulamayı ayrı raporla. Genel başlangıç eşiği `0.25`. İlk telefon dışa aktarımında seçilen `0.85`, yalnızca çevrimdışı adaydır. |
+| Last Completed Task | `0.8.2` APK'sının yerinde güncellemesi ve günlük eşik işi Pixel 8 emülatöründe doğrulandı. Dayanak kayıtlar ve onam güncellemede korundu. Durum ekranı kapalıyken çalıştırılan WorkManager işi sentetik geçmişten kişisel eşiği kaydetti. |
+| Next Action | Final demosunda cihazda tahmin ve geri bildirim akışını göster. Yeni fiziksel cihaz verisi geldiğinde `0.8.2` arka plan çalışmasını ve yeni yanıtlardan doğan eşik kararlarını incele. |
+| Current Blockers | Mevcut telefon verisi kişisel eşiğin avantajını doğrulamaya yetmiyor. Dışa aktarımlarda onam zamanı yok. İkinci paket kilit ekranı düzeltmesinden önceki sürüme ait. Ağırlıklı yeniden eğitim için eşdeğer v1 proxy etiketi gerekli. Fiziksel cihazda arka plan zamanlaması ve pil etkisi açık. |
 
 ## Kaynaklar ve kapsam
 
@@ -257,6 +257,10 @@ Fold_1 XGBoost [teslim paketi](mobile_model_export.md) masaüstünde ve Pixel 8 
 | 27 Kasım 2026 | İlk telefon dışa aktarımı için şema, gözlem kalitesi, sonraki pencere eşlemesi ve geri bildirimin erişilebilirlik zamanı incelendi. Kayıtlı fold_1 modelinin kararları Python ve ONNX'te eşleşti. | Aynı APK kalite koşulları uygulandığında kişiye özel eşiği seçmek ve sonraki ayrı yanıtlarda değerlendirmek için uygun kronolojik ayrım bulunmadı. Katılımcı dosyaları ve satır düzeyi skorlar yerel. |
 | 27 Kasım 2026 | İlk dışa aktarım geçmiş veri kabul edilerek geri bildirime göre aday eşik seçildi. Mevcut eşik listesinde Evet sınıfı için F1 eniyilendi ve eşitlikte yüksek eşik seçildi. | Aday, model kimliği ve yeni veri değerlendirme kuralı yerel kayıtta sabitlendi. Seçim verisindeki sonuçlar betimleyici. Yeni veriyle doğrulama açık. |
 | 27 Kasım 2026 | Ayrı pilot dışa aktarımında sabit eşikleri karşılaştıran [değerlendirme kodu](../src/models/pilot_holdout.py) hazırlandı. | İlk ZIP'in test verisi olarak yeniden kullanımı reddedildi. Sentetik testler önceki ve belirsiz pencere dışlaması, sonraki pencere eşlemesi ve sınıf sayımlarını kapsıyor. Yeni ZIP değerlendirmesi açık. |
+| 29 Kasım 2026 | İlk dışa aktarımda seçilen `0.85` aday eşiği ikinci telefon dışa aktarımında `0.25` genel eşikle karşılaştırıldı. Dışa aktarım kimlikleri farklı olduğundan katılımcı devamlılığı ayrıca doğrulandı. | Eşik seçimi sonrasındaki 12 uygun eşleşmenin tamamı Hayır yanıtıydı. İki eşik de 12 pencere için düşük kullanım sinyali üretti. Evet sınıfı F1 tanımsız. APK'daki genel eşik `0.25`. Dışa aktarımlar ve satır düzeyi kayıtlar yerel. |
+| 29 Kasım 2026 | [Cihazda günlük kişisel eşik](../android/README.md#günlük-kişisel-eşik) isteğe bağlı olarak eklendi. Yeterli geçmiş yanıt bulununca sınıf dengesiyle sınırlandırılan kişisel pay uygulanır. | Android testi, sentetik örneklerle günlük artışı, aynı günde değişmezliği, veri eklenmeyen günde kararlılığı ve yeni tahminde kişisel eşik kullanımını doğruladı. Gerçek kullanıcıda kişiselleştirme avantajı açık. |
+| 29 Kasım 2026 | Günlük kişiselleştirme sürümünün yerinde güncellemesi ve Durum ekranındaki ayarı sınandı. | Pixel 8 emülatöründe geçmiş kayıtlar ve onam korundu. Kişiselleştirme ayarı yeniden başlatmada korundu, kapatılınca günlük eşik kaydı temizlendi. |
+| 29 Kasım 2026 | `0.8.2` APK'sındaki günlük eşik hesabı Durum ekranı kapalıyken [arka plan işiyle](../android/README.md#günlük-kişisel-eşik) sınandı. | Emülatörde Android JobScheduler üzerinden tetiklenen WorkManager işi 3 Evet ve 9 Hayır içeren sentetik geçmişle eşiği `0.25`'ten `0.30`'a çıkardı ve gece yarısından sonraki yanıtı dışarıda bıraktı. Fiziksel cihaz zamanlaması açık. |
 
 ### Kişiselleştirme öncesi açık kararlar
 

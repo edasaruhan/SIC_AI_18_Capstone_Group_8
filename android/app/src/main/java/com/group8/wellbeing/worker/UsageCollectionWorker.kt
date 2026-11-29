@@ -3,6 +3,7 @@ package com.group8.wellbeing.worker
 import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
+import com.group8.wellbeing.data.DailyPersonalization
 import com.group8.wellbeing.data.RoomWellbeingRepository
 import com.group8.wellbeing.data.SharedPrefsControlStore
 import com.group8.wellbeing.data.local.WellbeingDatabase
@@ -35,7 +36,8 @@ class UsageCollectionWorker(
         val repository = RoomWellbeingRepository(
             database,
             predictorProvider = { BundledPredictor.get(applicationContext.assets) },
-            reminderDelivery = ReminderDelivery(applicationContext, database, controlStore::read)
+            reminderDelivery = ReminderDelivery(applicationContext, database, controlStore::read),
+            personalization = DailyPersonalization(database.wellbeingDao(), controlStore)
         )
         val stats = repository.readStorageStats(snapshot.participantId)
         val nowMs = System.currentTimeMillis()

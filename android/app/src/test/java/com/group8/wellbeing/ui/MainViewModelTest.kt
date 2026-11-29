@@ -479,6 +479,11 @@ class MainViewModelTest {
             return snapshot
         }
 
+        override fun setPersonalizationEnabled(enabled: Boolean, nowMs: Long): ControlSnapshot {
+            snapshot = snapshot.copy(personalizationEnabledAtMs = nowMs.takeIf { enabled })
+            return snapshot
+        }
+
         override fun deleteAllLocalData(): ControlSnapshot {
             idCounter += 1
             snapshot = ControlSnapshot(

@@ -124,6 +124,12 @@ class MainViewModel(
         publish(snapshot, notice = if (enabled) "Kullanım hatırlatmaları açıldı." else "Kullanım hatırlatmaları kapatıldı.")
     }
 
+    fun setPersonalizationEnabled(enabled: Boolean) {
+        val snapshot = controlStore.setPersonalizationEnabled(enabled, nowMsProvider())
+        publish(snapshot)
+        refreshStorageAndPeriods(snapshot)
+    }
+
     fun pauseCollection() {
         val snapshot = controlStore.pauseCollection(nowMsProvider())
         publish(
@@ -493,6 +499,12 @@ class MainViewModel(
             usagePermissionState = lastUsagePermission,
             notificationPermissionState = lastNotificationPermission,
             remindersEnabled = snapshot.remindersEnabled,
+            personalizationEnabled = snapshot.personalizationEnabledAtMs != null,
+            personalThresholdText = predictionStatus.generalThreshold?.let { general ->
+                val fit = predictionStatus.dailyFit?.takeIf { snapshot.personalizationEnabledAtMs != null }
+                val threshold = String.format(Locale.getDefault(), "%.2f", fit?.threshold ?: general)
+                if (fit != null) "Eşik $threshold · ${fit.yes} Evet, ${fit.no} Hayır" else "Genel eşik $threshold"
+            },
             pausedByUser = snapshot.pausedByUser,
             backgroundWorkScheduled = collectionScheduler?.isScheduled() ?: false,
             showDeleteDialog = showDeleteDialog,

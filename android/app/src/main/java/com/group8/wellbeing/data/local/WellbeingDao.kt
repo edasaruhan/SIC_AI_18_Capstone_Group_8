@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import com.group8.wellbeing.inference.PersonalThresholdExample
 
 @Dao
 interface WellbeingDao {
@@ -66,6 +67,31 @@ interface WellbeingDao {
             "ORDER BY p.target_start_ms DESC, p.id DESC LIMIT 1"
     )
     suspend fun getLatestPrediction(participantId: String, modelVersion: String): PredictionEntity?
+
+    @Query(
+        "SELECT p.score AS score, f.answer AS answer FROM feedbacks f " +
+            "JOIN predictions p ON p.target_start_ms = f.window_start_ms AND p.target_end_ms = f.window_end_ms " +
+            "JOIN feature_windows w ON w.id = p.window_id AND w.participant_id = f.participant_id " +
+            "WHERE f.participant_id = :participantId AND p.model_version = :modelVersion " +
+            "AND w.schema_version = :featureVersion AND w.end_ms = p.target_start_ms " +
+            "AND w.start_ms >= :earliestMs " +
+            "AND w.quality_status = 'OBSERVATION_SUFFICIENT' AND p.quality_status = 'OBSERVATION_SUFFICIENT' " +
+            "AND p.mode IN ('LIVE', 'DELAYED') AND p.produced_at_ms >= p.target_start_ms " +
+            "AND p.produced_at_ms < p.target_end_ms " +
+            "AND f.response_status = 'ANSWERED' AND f.answer IN ('YES', 'NO') " +
+            "AND f.question_version = :questionVersion AND f.answered_at_ms >= f.window_end_ms " +
+            "AND f.answered_at_ms >= f.asked_at_ms AND f.answered_at_ms < :cutoffMs " +
+            "AND (f.updated_at_ms IS NULL OR f.updated_at_ms < :cutoffMs) " +
+            "ORDER BY f.window_start_ms, p.id"
+    )
+    suspend fun getPersonalThresholdExamples(
+        participantId: String,
+        modelVersion: String,
+        featureVersion: String,
+        questionVersion: String,
+        earliestMs: Long,
+        cutoffMs: Long
+    ): List<PersonalThresholdExample>
 
     @Query(
         "DELETE FROM predictions WHERE window_id IN (SELECT id FROM feature_windows WHERE end_ms < :cutoffMs)"
