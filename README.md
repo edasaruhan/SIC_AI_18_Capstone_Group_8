@@ -2,50 +2,24 @@
 
 Samsung ve Yeşilay Innovation Campus AI programı kapsamında geliştirilen Grup 8 bitirme projesi.
 
-Yetişkin kullanıcıların Android telefon kullanım örüntülerini öğrenerek yaklaşan yoğun kullanım dönemlerini tahmin eden, kısa ve kapatılabilir hatırlatmalar sunan bir uygulama geliştirmeyi amaçlıyoruz. Temel araştırma sorusu, çok kullanıcılı veriden öğrenilen bilginin kişiselleştirmenin ilk günlerinde ne kadar fayda sağladığıdır.
+Android prototipi, tamamlanan 30 dakikalık dönemdeki telefon etkinliğini kullanarak sonraki yarım saatte yoğun kullanım olasılığını cihazda tahmin eder. Kullanıcı isteğe bağlı bir mola hatırlatması alabilir ve dönem bittikten sonra kullanımının istediğinden uzun sürüp sürmediğini bildirebilir. Yeterli Evet/Hayır yanıtı biriktiğinde uygulama kişisel karar eşiğini günlük olarak uyarlayabilir. Projenin amacı yetişkinlerde farkındalık ve öz düzenlemeyi desteklemektir. Klinik tanı ve tedavi kapsam dışındadır.
 
 **Durum (30 Kasım 2026):** Final demosu için Android prototipi `0.8.2` hazır. **Final sunumu 1 Aralık 2026.**
 
-- **Genel model.** V1 veri setinde dört yaklaşım üç dış kullanıcı katında karşılaştırıldı. XGBoost'un ortalama test F1 değeri `0.527`, ortalama AP değeri `0.542`. Bu metrikler sonraki pencerenin yoğun kullanım proxy etiketi içindir. [V1 deney sonuçları](reports/model_refinement_dataset_v1/results.json)
+- **Genel model.** Mobile Phone Use Dataset'teki 342 katılımcıdan uygun bulunan 330'u ile sabit kural, Logistic Regression, Random Forest ve XGBoost karşılaştırıldı. Üç test katında eğitim ve test kullanıcıları ayrı tutuldu. XGBoost'un ortalama test F1 değeri `0.527`, ortalama AP değeri `0.542`. Bu metrikler, olay kayıtlarından tanımlanan yoğun kullanım etiketi (proxy) içindir. [V1 deney sonuçları](reports/model_refinement_dataset_v1/results.json)
 - **Android prototipi.** Fold 1 XGBoost, ONNX ile cihazda çalışır. Genel karar eşiği `0.25`. Kullanıcı isteğe bağlı hatırlatmaları ve günlük karar eşiği uyarlamasını açabilir. Eşik uyarlamasında XGBoost sabit kalır. Skor eşliği ve günlük arka plan işi Pixel 8 emülatöründe doğrulandı. [Model paketi](documents/mobile_model_export.md) · [Android](android/README.md)
-- **Telefon pilotu.** Ayrı değerlendirme döneminde 12 uygun eşleşmenin tamamı Hayır yanıtıydı. Genel `0.25` ile çevrimdışı aday `0.85` aynı kararları verdi. Evet sınıfı F1 değeri hesaplanamadı. Kişiselleştirmenin faydası ve üç yaklaşımın 1, 3, 7 ve 14 günlük karşılaştırması açık araştırma işleridir. [Model geliştirme planı](documents/model_development_plan.md)
+- **Telefon pilotu.** Ayrı değerlendirme döneminde 12 uygun eşleşmenin tamamı Hayır yanıtıydı. Genel `0.25` ile çevrimdışı aday `0.85` aynı kararları verdi. Evet sınıfı F1 değeri hesaplanamadı. Genel model, kişisel örneklere daha fazla ağırlık veren model ve yalnızca kişisel veriyle eğitilen model için 1, 3, 7 ve 14 günlük karşılaştırma açık araştırma konusudur. [Model geliştirme planı](documents/model_development_plan.md)
 
-## Proje kapsamı
+## Nereden başlamalı?
 
-- İlk veri kaynağı, 342 katılımcının olay kayıtlarını içeren Mobile Phone Use Dataset'tir. Veri setinde doğrudan “istenmeyen kullanım” etiketi bulunmaz.
-- Tamamlanan 30 dakikalık pencerenin özellikleriyle sonraki pencerenin yoğun kullanım proxy etiketi tahmin edilecektir. Proxy, kullanıcı geri bildirimiyle aynı etiket olarak kabul edilmez.
-- Sabit kural ve lojistik regresyon başlangıç yöntemleri; Random Forest ve XGBoost ana model adaylarıdır.
-- Genel, kişiselleştirilmiş ve yalnızca kişisel veriyle eğitilen modeller; 1, 3, 7 ve 14 günlük kişisel geçmiş koşullarında karşılaştırılacaktır.
-- Android prototipi izinli veri toplama, cihazda saklama ve tahmin, hatırlatma ve kısa kullanıcı geri bildirimi akışını kapsar.
+| Amaç | İlgili dosyalar |
+| --- | --- |
+| Android uygulamasını çalıştırmak | Android Studio’da `android/` klasörünü açın. Cihazda tahmin için derlemeden önce yerel ONNX paketi `models/mobile/dataset_v1-xgboost-fold-1-v1/` altında bulunmalıdır. Model ağırlıkları Git dışında tutulur. [Kurulum ve çalıştırma](android/README.md#kurulum-ve-derleme-adımları) · [Model paketini hazırlama](documents/mobile_model_export.md#üretim-ve-doğrulama) |
+| Sonuçları kurulum yapmadan incelemek | [V1 karşılaştırma grafiği](reports/model_refinement_dataset_v1/refinement_metrics.png) · [Deney ayarları ve metrikler](reports/model_refinement_dataset_v1/results.json) · [Sonuç raporu (PDF)](documents/model_refinement_test_submission.pdf) |
+| Veri ve modeli incelemek | [Oturum, pencere ve etiket üretimi](src/data/mpu_pipeline.py) · [Model karşılaştırma kodu](src/models/refinement_exploration.py) · [ONNX dışa aktarımı](src/models/mobile_export.py) |
+| Testleri incelemek | [Python testleri](tests/) · [Android birim testleri](android/app/src/test/) · [Cihaz ve emülatör testleri](android/app/src/androidTest/) |
 
-Proje farkındalık ve öz düzenlemeyi destekler; bağımlılık tanısı veya tedavisi sunmaz. Kişiselleştirmenin faydası ve proxy tahminlerinin kullanıcı değerlendirmeleriyle uyumu deneylerle incelenecektir.
-
-## Repo yapısı
-
-```text
-.
-├── android/                 # Kotlin Android prototipi ve paketlenmiş ONNX modeli
-├── data/
-│   ├── raw/                 # Yerel ham veri
-│   └── processed/           # Yerel oturum, pencere ve özellik tabloları
-├── documents/              # Mevcut PDF'ler ve ekip çalışma notları
-├── models/                 # Yerel eğitilmiş modeller ve dışa aktarımlar
-├── notebooks/              # Veri inceleme ve deney defterleri
-├── reports/                # Veri kalitesi, deney sonuçları, pilot ve sunum çıktıları
-├── src/
-│   ├── data/               # Veri temizleme, oturumlar, özellikler ve proxy etiketler
-│   ├── models/             # Başlangıç modelleri, eğitim ve kişiselleştirme
-│   ├── evaluation/         # Veri bölme, metrikler ve deney karşılaştırmaları
-│   └── integration/        # Model dışa aktarımı ve uygulama ile ortak veri dönüşümleri
-├── tests/
-│   └── fixtures/           # Küçük, sentetik ortak test örnekleri
-├── requirements.txt        # Python başlangıç bağımlılıkları
-└── .gitignore
-```
-
-Klasörlerdeki `.gitkeep` dosyaları boş dizinlerin Git'te tutulmasını sağlar. Python model kodları `src/models/`, paylaşılabilir toplu deney çıktıları `reports/` altındadır.
-
-## Başlangıç
+## Python ortamı ve testler
 
 Python 3 ile repo kökünde sanal ortam oluşturun:
 
@@ -57,23 +31,16 @@ python -m pip install -r requirements.txt
 
 Windows PowerShell'de etkinleştirme komutu: `.venv\Scripts\Activate.ps1`.
 
-Bağımlılık listesi henüz kullanılmayan planlı araçları da içerir; tam bir ortam kilidi değildir. Kullanılan sürümler deneylerin `results.json` dosyalarında kayıtlıdır. macOS'te XGBoost için OpenMP çalışma zamanı da gerekir (`brew install libomp`). Android kurulumu için [Android çalışma notuna](android/README.md) bakın.
+Bağımlılık listesi henüz kullanılmayan planlı araçları da içerir; tam bir ortam kilidi değildir. Kullanılan sürümler deneylerin `results.json` dosyalarında kayıtlıdır. macOS'te XGBoost için OpenMP çalışma zamanı da gerekir (`brew install libomp`). ONNX dışa aktarım testlerini de çalıştırmak için aynı ortama `python -m pip install -r requirements-mobile-export.txt` ile ek bağımlılıkları kurun.
 
-Model kodunu ve testleri repo kökünde çalıştırın:
+Python testlerini ve sentetik örneği repo kökünde çalıştırabilirsiniz:
 
 ```bash
 python -m pytest -q --tb=short
 python -m src.models.synthetic_demo
-# Yerel dataset_v1 paketi ve aynı sürümü üreten betik gereklidir:
-python -m src.models.refinement_exploration
 ```
 
-Son komut `data/processed/dataset_v1/` altındaki tabloları ve İsmail Hakkı Sarıoğlan tarafından hazırlanan `src/data/mpu_pipeline.py` dosyasını okur. Veriler, satır düzeyindeki tahminler ve `models/` altındaki Python model dosyaları Git dışında tutulur. Çalışma, sonraki pencerenin geçmişe dönük proxy etiketini tahmin eder; kullanıcı geri bildirimi veya mobil çalışma kanıtı değildir.
-
-1. [Görev dağılımında](documents/task_distribution.md) kendi sorumluluğunuzu ve ilk paralel işi inceleyin.
-2. Kodlamadan önce [geliştirme notlarındaki](documents/development_notes.md) veri, etiket ve değerlendirme kurallarını okuyun.
-3. Yiğit koordinasyonunda ortak özellik/girdi/çıktı biçimini netleştirin; küçük veri örneği ve sentetik test girdileriyle paralel başlayın.
-4. [Veri yerleşimi](data/README.md) ve [çıktı düzenine](reports/README.md) göre çalışın. Ham veri ve kişisel kayıtlar Git'e eklenmez.
+V1 deneyini yeniden üretmek için `python -m src.models.refinement_exploration` komutu yerel `data/processed/dataset_v1/` paketini ve onunla eşleşen veri hazırlama betiğini kullanır. Varsayılan olarak deney raporlarını ve grafikleri yeniden yazar. [Veri yerleşimi](data/README.md)
 
 ## Belgeler
 
@@ -83,7 +50,7 @@ Son komut `data/processed/dataset_v1/` altındaki tabloları ve İsmail Hakkı S
 | [Geliştirme notları](documents/development_notes.md) | Yöntem, değerlendirme ve netleştirilecek teknik kararlar |
 | [Takvim](documents/schedule.md) | Kaynak plandaki tarihler ve teslim hedefi |
 | [Literatür, veri ve teknoloji incelemesi](documents/literature_data_technology_review.pdf) | Araştırma dayanakları, veri sınırlılıkları ve teknoloji değerlendirmesi |
-| [Kavram notu ve uygulama planı](documents/concept_note_implementation_plan.pdf) | Güncel kapsam, mimari, deney protokolü, takvim ve görev matrisi |
+| [Kavram notu ve uygulama planı](documents/concept_note_implementation_plan.pdf) | Başlangıçta önerilen kapsam, mimari, deney protokolü ve görev matrisi |
 | [Veri hazırlama ve model araştırması](documents/data_preparation_model_exploration.pdf) | Veri hazırlama ve mevcut çevrimdışı model araştırması raporu |
 | [Model iyileştirme ve test](documents/model_refinement_test_submission.pdf) | V1 model karşılaştırması, doğrulamada ayar seçimi ve test sonuçları |
 | [Mobil model paketi](documents/mobile_model_export.md) | ONNX dışa aktarımı, skor eşliği ve Android tahmin sözleşmesi |
