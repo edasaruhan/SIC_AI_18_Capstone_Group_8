@@ -6,11 +6,11 @@
 
 | Alan | Güncel kayıt |
 | --- | --- |
-| Current Stage | Final demosu için `0.8.2` prototipi hazır. Genel model, isteğe bağlı hatırlatmalar ve günlük eşik uyarlaması Pixel 8 ARM64 emülatöründe doğrulandı. Final sunumu 1 Aralık 2026. Üç yaklaşımın karşılaştırılması ve fiziksel cihaz doğrulaması araştırma kapsamında açık. |
-| Current Task | Final sunumunda V1 proxy sonuçlarını, telefon pilotunu ve mobil doğrulamayı ayrı raporla. Genel başlangıç eşiği `0.25`. İlk telefon dışa aktarımında seçilen `0.85`, yalnızca çevrimdışı adaydır. |
-| Last Completed Task | `0.8.2` APK'sının yerinde güncellemesi ve günlük eşik işi Pixel 8 emülatöründe doğrulandı. Dayanak kayıtlar ve onam güncellemede korundu. Durum ekranı kapalıyken çalıştırılan WorkManager işi sentetik geçmişten kişisel eşiği kaydetti. |
-| Next Action | Final demosunda cihazda tahmin ve geri bildirim akışını göster. Yeni fiziksel cihaz verisi geldiğinde `0.8.2` arka plan çalışmasını ve yeni yanıtlardan doğan eşik kararlarını incele. |
-| Current Blockers | Mevcut telefon verisi kişisel eşiğin avantajını doğrulamaya yetmiyor. Dışa aktarımlarda onam zamanı yok. İkinci paket kilit ekranı düzeltmesinden önceki sürüme ait. Ağırlıklı yeniden eğitim için eşdeğer v1 proxy etiketi gerekli. Fiziksel cihazda arka plan zamanlaması ve pil etkisi açık. |
+| Current Stage | Makale için V1 ve `category_v2` hedeflerinin üç katlı XGBoost karşılaştırması tamamlandı. |
+| Current Task | Hedef tanımı deneyinin doğrulanmış sonuçlarını ve proxy kapsamını makale için değerlendir. |
+| Last Completed Task | Üç kategori v2 modeli eğitildi. 362.255 dış test tahmininden metrikler bağımsız üretildi ve kayıtlı modeller aynı skorları verdi. |
+| Next Action | F1, AP ve yanlış alarm/gün değişimini hedef tanımı ve pozitif oranıyla birlikte raporla. |
+| Current Blockers | Hedef tanımı deneyinde açık doğrulama yok. Gözlem boşluğu, ilk paket atfı ve etiket bilgi ufku bilimsel sınırlılık. Kişiselleştirme ve fiziksel cihaz doğrulaması kendi kapsamlarında açık. |
 
 ## Kaynaklar ve kapsam
 
@@ -32,6 +32,103 @@ Başlangıç yöntemleri sabit kural ve Logistic Regression; ana modeller Random
 ## İlerleme ölçütleri
 
 Bir iş, ilgili kod, test veya doğrulanmış çıktı mevcut olduğunda tamamlanır. Sentetik kontroller gerçek veri performansından; proxy etiketler kullanıcı geri bildiriminden ayrı değerlendirilir. İlerleme kayıtları deney amacı, veri/bölme/ayarlar, sonuçlar, önemli kararlar ve açık bağımlılıklarla sınırlı tutulur. Ayrıntılı sayılar ve ortam sürümleri ilgili deney JSON dosyalarında yer alır.
+
+## Makale — Uygulama kategorisine göre hedef tanımı
+
+**6 Aralık 2026 · Durum.** Aşama 4'ün kategori dışlamalı hedefi ve V1'e karşı kontrollü XGBoost karşılaştırması doğrulandı. Kişiselleştirme ve özgün V1 katılımcı tahmin dışa aktarımı açık.
+
+### Sabit karşılaştırma zemini
+
+Final kaynak kaydı [V1 deney raporu](../reports/model_refinement_dataset_v1/results.json). Özgün yedi özellik sırasıyla `screen_s`, `sessions_started`, `longest_run_s`, `app_switches`, `prev_session_s`, `hour`, `dow`. Kontrollü karşılaştırma aynı 330 kullanıcıyı, 362.255 `target_ok` girdi satırını, kayıtlı üç dış katı ve her katın 176 eğitim / 44 doğrulama / 110 test kullanıcısını kullanır. Alternatif etiket, özgün tam ızgarada sonraki pencereye kaydırıldı ve ayrı bir tablodan `(uuid, w_start_s)` anahtarıyla V1 kohortuna bağlandı. Uygulama adı veya kategori model girdisine girmez. Kaynak V1 özellik tablosu, bölmeler, model artefaktları ve mobil paket denetim girdileridir.
+
+| Alan | Makale konumu |
+| --- | --- |
+| Yerel paket envanteri, kategori kapsamı, alternatif etiketler ve deney tahminleri | `data/processed/paper_experiments/target_definition/` |
+| Yerel model artefaktları | `models/paper_experiments/target_definition/` |
+| Eşleme sözlükleri ve toplu karşılaştırma | `reports/paper_experiments/target_definition/` |
+
+### Paket eşlemesi ve ölçüm yöntemi
+
+Ham veri `App` olayını ön plan değişimi olarak, `Screen` olayını `On`, `Off` veya `Unlocked` olarak kaydediyor. `App_Value` paket değeri. `+`, `=` ve `-` önekleri sırasıyla başlatıcı, klavye ve sistem. Kaynakta uygulama kategorisi yok. `Notif_App` bildirim sahibini, `Audio_Music` ses durumunu gösteriyor. Uygulama içi içerik veya arka plan oynatıcısı bu bilgilerden saptanamaz. Kaynaklar yerel `Sensors.xlsx` ve `Mobile Phone Use Log Data Set.pdf`.
+
+[Eşleme v1](../reports/paper_experiments/target_definition/app_categories_v1.csv) tam paket kimliği, uygulama adı, kategori, URL, doğrulama durumu, önerilen kapsam ve gerekçe içeriyor. Kaynaklar 5 Aralık 2026'da incelendi. Öncelik ham olay sıklığına, ekran süresi kapsamına ve üç kategoriyle ilişkili olası paketlere verildi. Geliştiricinin mağaza kaydı veya tarihsel üretici listesi/AOSP manifesti kullanıldı. Tarihsel kaynaklarla doğrulanabilen paketler `verified_historical`, güncel resmî paket kaydıyla doğrulananlar `verified_official`. Bunlar paket ve ürünün ana işlevine dair kanıt sağlar. Özellikle zamanla değişen ürünlerde kayıt günündeki tekil kullanım amacı belirsizdir. `unverified` kayıtlarında uygulama adı ve doğrulama URL'si boştur. Genişletmeler olay ve süre sırasına göre, açık karar gerekçesiyle ve yeni sözlük sürümüyle yapılmalı. `candidate` önerilen çekirdek kapsamı, `review` açık kapsam veya kaynak sorununu, `keep` çekirdek kapsam dışında tutulması önerilen eşlemeyi gösterir.
+
+Denetim, V1'in kapanmış ve geçerli `Unlocked → Off` oturumlarıyla sınırlı. Süre paydası, 362.255 girdi satırının **sonraki** hedef pencerelerinde bulunan V1 `clean_screen_s` toplamı. Ön plan aralığı oturum içindeki ilk güvenilir paket zamanından bir sonraki App işaretine, ek ekran geçişine veya `Off` sınırına kadar taşınıyor. Oturumun başına geriye doldurma ve oturumlar arası paket taşıma yok. Boş değerler, önekli olaylar, çelişen eşzamanlı olaylar ve oturum içi yeni ekran işaretleri pakete atfı kesiyor. Önceki kapsam denetiminde olaydan olaya taşıma, araştırma amaçlı seçilen 300 saniyelik atıf sınırıyla karşılaştırıldı. Kaynak dokümantasyonunda beş dakikalık App kayıt periyodu veya geçerlilik süresi bulunmuyor. Bu sınır daha önceki duyarlılık ölçümünü tanımlar ve asıl hedef için önerilmez.
+
+```bash
+.venv/bin/python -B -m src.models.audit_app_categories \
+  --output data/processed/paper_experiments/target_definition/audit_v1
+```
+
+Komut yeni bir yerel çıktı dizini ister. `coverage.json` denetim ayarlarına karşılık gelen toplu kapsamı ve kaynak, kat, sözlük, betik SHA-256 değerlerini kaydeder. `package_inventory.csv` paket başına olay, katılımcı ve atfedilen süre toplamlarına göre sonraki incelemeyi destekler. Satır düzeyi katılımcı kimliği veya zaman damgası bu iki çıktıya yazılmaz. [Denetim kodu](../src/models/audit_app_categories.py) · [Sınır testleri](../tests/test_audit_app_categories.py)
+
+**Ölçülen kapsam.** 342 ham dosyada ortak 80 sütun ve 1.945.785 App olayı var. 1.033.116 olay 3.114 farklı paket biçimli değer taşıyor. 4.670 App değeri boş. Eşleme v1'de 70 kayıt, 61 kaynakla doğrulanan eşleme ve 34 çekirdek dışlama adayı var. Doğrulanmış paketler, paket biçimli olayların %66,01'ini kapsıyor. Üç aday kategori 318.914 ham App olayı (%16,39) ve 341 ham katılımcıyı kapsıyor.
+
+| Çekirdek kategori | Paket | Ham App olayı | Ham katılımcı | 300 sn atıf saati | 300 sn payı | V1 hedef penceresinde süre atfedilen kişi |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mesajlaşma | 11 | 309.897 | 340 | 3.003,35 | %13,47 | 328 |
+| Harita, navigasyon ve toplu taşıma | 13 | 4.619 | 253 | 78,83 | %0,35 | 236 |
+| Müzik ve podcast | 10 | 4.398 | 146 | 39,75 | %0,18 | 137 |
+| Üç kategorinin birleşimi | 34 | 318.914 | 341 | 3.121,93 | %14,00 | 329 |
+
+Yüzdelerin süre paydası 22.291,84 saat. Yeniden kurulan temiz ekran süresinin V1'den azami pencere farkı 0 saniye. Olaydan olaya taşıma ile herhangi bir pakete %69,60, adaylara %15,93 atfedildi. 300 saniye sınırıyla bu oranlar %49,95 ve %14,00. Beş dakikalık ölçümde toplam sürenin %15,59'u paket biçimli fakat doğrulanmamış bir değere düştü. İlk güvenilir kayıt öncesinde %7,44, taşıma süresi dolduğu için %19,66 atıfsız kaldı. 22 ilgili sentetik ve veri sözleşmesi kontrolü geçti. Bu ölçümler sözlük v1 ile yapılan süre atfı denetimine aittir.
+
+**App kayıt ritmi ve atıf önerisi.** Kaynak App sensörünü değişimde tetiklenen sensör olarak tarif eder. V1 zaman temizliği sonrası 330 katılımcının geçerli ve kapanmış oturumlarında, araya başka App veya ekran işareti girmeyen 214.119 ardışık paket kaydı çiftinden 1.690'ında paket aynıydı. Tekrarların 1.339'u bir saniyeden kısa aralıklıydı. 299–301 saniye aralığında bir tekrar vardı. Bu örüntü genel bir beş dakikalık yeniden kayıt kuralını desteklemiyor. Google Maps için V1 hedef pencerelerine temas eden 40 dakika veya daha uzun 16 aralık bulundu. Bunlardan 46 dakika 26 saniyelik bir aralıkta 48 düzenli sensör olayı vardı. Başka bir uzun aralıkta bu sensörlerin en büyük kayıt boşluğu 114 dakikayı aştı. Süre için öneri son güvenilir paketi sonraki geçerli sınıra kadar taşımak, aynı paketin tekrarını kesinti saymamak ve bağımsız gözlem boşluğu veya belirsiz ekran geçişinde paketi bilinmiyor bırakmak. Diğer sensörler kayıt devamlılığını destekleyebilir. Ön plan değişimlerinin eksiksiz yakalandığını doğrulayamaz.
+
+**Sözlük açıkları.** Olaydan olaya atıfta temiz ekran süresinin %24,64'ü doğrulanmamış paket biçimli değerlere düştü. Sonraki kaynak kontrolünde eşleme v1 dışında kalan [Music Player – Audio Player](https://play.google.com/store/apps/details?id=media.music.musicplayer) ve [TomTom – Maps & Traffic](https://play.google.com/store/apps/details?id=com.tomtom.speedcams.android.map) tam paket kimlikleriyle bulundu. Eşleme ve ölçülen kapsam v1 kaydı olarak duruyor. Sözlük v2 için olası kapsam açıkları olay sıklığı, atfedilen süre ve paket kaynakları üzerinden yeniden incelendi.
+
+### Uygulanan alternatif proxy
+
+| Bileşen | Uygulanan kural | Yorum sınırı |
+| --- | --- | --- |
+| Uzun oturum ≥20 dk | V1'in geçerli ekran oturumundan doğrulanmış dışlama aralıkları çıkarıldı. Hedefe temas eden kalan kesintisiz parça ≥20 dakika ise pozitif. | Bilinmeyen süre V1 katkısı olarak kalır. İki kısa parça dışlanan aralığın üzerinden birleştirilmez. |
+| Gece 00.00–05.00, ≥300 sn | Geçerli oturumun pencereye düşen ekran süresinden doğrulanmış dışlama saniyeleri çıkarıldı. | Yerel saat, eşik ve belirsiz sürelerin katkısı V1 ile aynı. |
+| ≥6 oturum başlangıcı | V1'in saydığı bütün kapanmış oturumlarda, açılıştan itibaren ilk 10 saniyede aynı oturum içindeki ilk güvenilir pakete bakıldı. İlk paket dışlama kapsamındaysa başlangıç çıkarıldı. | İlk paket niyetin ölçümü değildir. Geç, bilinmeyen veya çelişkili ilk paket katkıyı korur. Süresi 3 saati aşan kapanmış oturumların başlangıçları da V1'e uygun biçimde değerlendirilir. |
+
+Ön plan durumu bir sonraki App veya ekran sınırına kadar taşındı. Aynı paket tekrarı süreyi bölmez. İlk olay öncesine atıf yapılmadı. Başlatıcı, klavye, sistem/Keyguard, çelişkili eşzamanlı olay ve oturum içindeki ekran işareti paket durumunu keser. V1'in düzenli sensör olayı bulunmayan geçersiz yarım saatine girildiğinde durum unutulur ve geçerli bir penceredeki yeni App kaydıyla yeniden kurulur. Geçerli pencerede bir düzenli olayın varlığı kesintisiz gözlem garantisi vermez. Özgün satır uygunluğu ve yedi özellik bu işlemin dışında.
+
+10 saniye kaynak kuralı değildir. Eşik, yeni etiketler hesaplanmadan önce App ve Screen zamanlarından seçildi. 365.262 kapanmış başlangıcın 309.366'sında kapanıştan önce paket biçimli bir App kaydı bulundu. Bunların 279.138'i (%90,2) 10 saniye içindeydi ve gecikmenin 90. yüzdelik değeri 9,806 saniyeydi. Bu ön sayım güvenilirlik veto kurallarından önce yapıldı. Başlangıçta tekrar kilit açma yeni oturum sayılmaz. Özgün kapsamda bulunmayan açık son oturuma yeni etiket katkısı verilmez.
+
+### Sözlük v2 ve doğrulanan sonuç
+
+[Sözlük v2](../reports/paper_experiments/target_definition/app_categories_v2.csv) 103 satır içeriyor. 88 paket kaynakla doğrulandı, 44'ü dışlama kapsamında. Doğrulanmamış paketler olay ve atfedilen süre sıralamasındaki ilk 25'er kayıt ve hedef kategoriyle ilişkili olabilecek süre sırasındaki 45 aday üzerinden incelendi. Resmî mağaza, üretici veya tarihsel AOSP kanıtı kullanıldı. Uber, Cabify ve Freenow/mytaxi ulaşım kapsamında. Genel radyo, Skype, Snapchat, müzik tanıma ve çok amaçlı sosyal/video paketleri korundu. Podcast ağırlıklı iVoox kapsamda kaldı. [Skype'ın ürün açıklaması](https://ukstories.microsoft.com/features/the-next-generation-of-skype-is-here-to-help-you-chat-call-and-share/) · [Snapchat Chat 2.0](https://newsroom.snap.com/chat-2.0?lang=en-GB) · [Freenow ve mytaxi](https://www.free-now.com/es/declaracion-de-accesibilidad-del-sitio-web/)
+
+```bash
+.venv/bin/python -B -m src.models.category_targets \
+  --output data/processed/paper_experiments/target_definition/labels_category_v2
+```
+
+[Üretici](../src/models/category_targets.py) yeni bir yerel dizinde yalnızca alternatif hedef anahtar ve sütunlarını içeren `targets.csv.gz`, yerel `participant_summary.csv` ve kimlik içermeyen `summary.json` yazar. Yeniden çalıştırmada boş bir dizin kullanılır. Önce 429.613 özgün pencere ve 362.255 kaydırılmış model satırı boş sözlükle birebir doğrulandı. Kaynak V1 üreticisi, sabit tohum 42 ile seçilen beş katılımcının 5.394 penceresinde ayrıca çalıştırıldı. Kaydedilen hedef dosyası yeniden okunarak V1 anahtarlarıyla birebir birleştirildi. Yedi özellik ve kayıtlı eğitim/doğrulama/test üyelikleri eşleşti.
+
+Alternatif hedef için de katılımcı ve pencere anahtarına göre sıralı tablodan, tohum 42 ile her bileşende üç `1→0` ve üç `1→1` örneği seçildi. Bu 18 pencerede ham olaylardan pencere bazında doğrudan hesaplanan üç bileşen kaydedilen hedefle eşleşti. [Etiket testleri](../tests/test_category_targets.py)
+
+| Bileşen | V1 pozitif | Alternatif pozitif | 1→0 | 0→1 |
+| --- | ---: | ---: | ---: | ---: |
+| Uzun | 29.783 | 23.101 | 6.682 | 0 |
+| Gece | 8.308 | 7.464 | 844 | 0 |
+| Sık başlangıç | 9.271 | 3.366 | 5.905 | 0 |
+| Birleşik | 41.968 | 29.894 | 12.074 | 0 |
+
+Birleşik pozitif oran %11,59'dan %8,25'e indi. Tüm satırların %3,33'ü değişti. 948 satırda en az bir bileşen değişirken birleşik pozitif etiket kaldı. 313 katılımcıda birleşik hedefte en az bir değişim var. Hedef pencerelerindeki temiz ekran süresinin %15,99'u (3.564,12 saat) çıkarıldı, %51,26'sı güvenilir kategori atfı olmadan korundu. Aynı pencerelerde 359.058 başlangıcın 123.857'si (%34,49) çıkarıldı, 165.333'ü (%46,05) kategorisi güvenilir biçimde belirlenmeden korundu. Kat, katılımcı ve bileşen kesişimleri yerel çıktılarda.
+
+Bilgi ufku bir özellik değildir. Kaydedilmiş olayların muhafazakâr sınırı, 48.532 hedef penceresinde süre bileşenleri, 39.117 pencerede başlangıç bileşeni için hedef bitimini aştı. V1'in çok geç kapanan oturumları sayması nedeniyle gözlenen en büyük başlangıç gecikmesi 27,38 gün. Bu süre yoğun kullanım süresi olarak yorumlanmaz. Kapanmamış son oturumla olası kesişim 95 hedef penceresinde kaydedildi. Bu bilgi ve uygulama kategorileri yedi model girdisine dahil edilmedi.
+
+### Sabit hiperparametrelerle XGBoost karşılaştırması
+
+V1'de seçilen derinlik/ağaç sayısı, kat sırasıyla **5/150**, **3/300** ve **5/150** olarak korundu. Her model kendi katının V1 ile eşleşen 176 eğitim kullanıcısını ve yedi V1 özelliğini kullandı. Ön işleme eğitim medyanı ve eksiklik göstergeleriyle, sınıflandırıcı V1 ayarları ve tohum 42 ile çalıştı. Aday araması, early stopping ve doğrulama verisiyle refit uygulanmadı. Her katın 44 doğrulama kullanıcısında 0,05–0,95 ızgarasında F1 eniyilendi ve eşitlikte yüksek eşik seçildi. **0,30 / 0,30 / 0,25** eşikleri dış test skoru üretilmeden kaydedildi. Toplam üç araştırma eğitiminin fit süresi **5,234 saniye**. [Deney üreticisi](../src/models/category_target_experiment.py)
+
+| Kat | F1, V1 → v2 | AP, V1 → v2 | Yanlış alarm/katılımcı-gün, V1 → v2 |
+| --- | ---: | ---: | ---: |
+| 1 | 0,5379 → 0,5289 | 0,5610 → 0,5079 | 2,3255 → 1,4753 |
+| 2 | 0,5071 → 0,4952 | 0,5049 → 0,4500 | 2,6214 → 1,3861 |
+| 3 | 0,5356 → 0,5052 | 0,5600 → 0,4897 | 2,1034 → 1,8259 |
+| Ağırlıksız ortalama | 0,5269 → 0,5098 | 0,5420 → 0,4825 | 2,3501 → 1,5624 |
+
+Ortalama precision 0,5204'ten 0,5206'ya, recall 0,5355'ten 0,5002'ye değişti. Pozitif oranı %11,59'dan %8,25'e düştü. AP'nin referans düzeyi pozitif oranıyla, F1 ve yanlış alarm hesabı ise hem hedef tanımı hem seçilen karar eşiğiyle değişir. Yanlış alarm, kendi hedefinde negatif olan bir pencereye pozitif karar verilmesidir. Kat başına payda V1 ile eşleşti. Üç dış katta toplam 8.812 katılımcı-gün ve 20.709 → 13.769 yanlış pozitif kaydedildi. Düşüş gerçek bildirim etkisi, kullanıcı tercihiyle uyum veya klinik geçerlilik kanıtı sağlamaz. [Tam sonuç ve farklar](../reports/paper_experiments/target_definition/category_v2_xgboost/results.json) · [Karşılaştırma tablosu](../reports/paper_experiments/target_definition/category_v2_xgboost/comparison.csv) · [Ölçüt grafikleri](../reports/paper_experiments/target_definition/category_v2_xgboost/metrics.png) · [Karıştırma matrisleri](../reports/paper_experiments/target_definition/category_v2_xgboost/confusion_matrices.png)
+
+362.255 dış test satırı ve 29.894 alternatif pozitif, kaydedilmiş olasılık ve etiketlerden doğrulandı. AP, eşit skorlar tek grup kabul edilerek bağımsız tekrar hesaplandı. Karıştırma matrisi, F1, precision, recall ve yanlış alarm/gün eşleşti. Üç kaydedilmiş model tüm dış test skor ve kararlarını birebir üretti. Alternatif hedefte pozitif örneği olmayan dört katılımcı testte kaldı. Katılımcı düzeyinde AP ve recall 4, precision 6, F1 3 kişide tanımsız olarak tutuldu. V1'in 48 korunan dosyasının karması eşleşti. **107 otomatik test geçti**, içerdikleri 8 sentetik XGBoost eğitimi araştırma eğitimlerinden ayrı.
+
+`python -m src.models.category_target_experiment` komutunun `preflight`, `train`, `evaluate` ve `verify` aşamaları sırasıyla çalıştırılır. Tekrar için kullanılmamış bir `--run-name` verilir. Yerel `data/processed/paper_experiments/target_definition/category_v2_xgboost/` dizininde bölmeler, tahminler ve katılımcı metrikleri bulunur. `models/paper_experiments/target_definition/category_v2_xgboost/` dizininde üç model ve dondurulan seçim kaydı bulunur. Veri, sözlük, üretici ve bölme karmaları, ortam, süreler ve ayarlar deney kayıtlarındadır.
 
 ## Aşama 1 — Problem ve veri sözleşmesi
 

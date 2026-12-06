@@ -16,6 +16,7 @@ Android prototipi, tamamlanan 30 dakikalık dönemdeki telefon etkinliğini kull
 | --- | --- |
 | Android uygulamasını çalıştırmak | Android Studio’da `android/` klasörünü açın. Cihazda tahmin için derlemeden önce yerel ONNX paketi `models/mobile/dataset_v1-xgboost-fold-1-v1/` altında bulunmalıdır. Model ağırlıkları Git dışında tutulur. [Kurulum ve çalıştırma](android/README.md#kurulum-ve-derleme-adımları) · [Model paketini hazırlama](documents/mobile_model_export.md#üretim-ve-doğrulama) |
 | Sonuçları kurulum yapmadan incelemek | [V1 karşılaştırma grafiği](reports/model_refinement_dataset_v1/refinement_metrics.png) · [Deney ayarları ve metrikler](reports/model_refinement_dataset_v1/results.json) · [Sonuç raporu (PDF)](documents/model_refinement_test_submission.pdf) |
+| Makaledeki hedef tanımı deneyini incelemek | [Kategori dışlamalı hedefin yöntemi](documents/model_development_plan.md#makale--uygulama-kategorisine-göre-hedef-tanımı) · [V1 ve kategori v2 sonuçları](reports/paper_experiments/target_definition/category_v2_xgboost/results.json) |
 | Veri ve modeli incelemek | [Oturum, pencere ve etiket üretimi](src/data/mpu_pipeline.py) · [Model karşılaştırma kodu](src/models/refinement_exploration.py) · [ONNX dışa aktarımı](src/models/mobile_export.py) |
 | Testleri incelemek | [Python testleri](tests/) · [Android birim testleri](android/app/src/test/) · [Cihaz ve emülatör testleri](android/app/src/androidTest/) |
 
