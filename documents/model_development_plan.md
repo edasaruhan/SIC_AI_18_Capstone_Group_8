@@ -6,11 +6,11 @@
 
 | Alan | Güncel kayıt |
 | --- | --- |
-| Current Stage | Makale için V1 ve `category_v2` hedeflerinin üç katlı XGBoost karşılaştırması tamamlandı. |
-| Current Task | Hedef tanımı deneyinin doğrulanmış sonuçlarını ve proxy kapsamını makale için değerlendir. |
-| Last Completed Task | Üç kategori v2 modeli eğitildi. 362.255 dış test tahmininden metrikler bağımsız üretildi ve kayıtlı modeller aynı skorları verdi. |
-| Next Action | F1, AP ve yanlış alarm/gün değişimini hedef tanımı ve pozitif oranıyla birlikte raporla. |
-| Current Blockers | Hedef tanımı deneyinde açık doğrulama yok. Gözlem boşluğu, ilk paket atfı ve etiket bilgi ufku bilimsel sınırlılık. Kişiselleştirme ve fiziksel cihaz doğrulaması kendi kapsamlarında açık. |
+| Current Stage | Özgün V1 kişiselleştirme deneyinin tam koşusu ve doğrulaması tamamlandı. |
+| Current Task | Ortak kohort ve tamamlayıcı analizlerin makale yorumunu değerlendir. [Sonuçlar ve protokol](personalization_protocol.md#9-tam-v1-deneyinin-doğrulanmış-sonuçları) |
+| Last Completed Task | 2.402 fit ve 584.671 dış tahmin satırı doğrulandı. 124 kişide birincil 14 günlük eşlenik AP farkı +0,002981, %95 GA [−0,000156, +0,007022]. |
+| Next Action | Birincil ve tamamlayıcı bulguları, kişi düzeyi etkileri ve gözlem sınırlılıklarını makale değerlendirmesine al. |
+| Current Blockers | Gözlem boşlukları, tam kayıtla seçilmiş V1 kohortu ve tarihsel arşivin takvim sırası yorum sınırlarıdır. Kullanıcı geri bildirimiyle doğrulama ayrı çalışmadır. |
 
 ## Kaynaklar ve kapsam
 
@@ -235,21 +235,22 @@ Tamamlanma model tarafındaki ortak API, örnek ağırlığı, test ve gerçek g
 
 ## Aşama 5 — Kişiselleştirme deneyleri
 
-**Durum:** `Not Started`
+**Durum:** `Completed` · Özgün V1 hedefiyle sabit test haftalı kişiselleştirme deneyi ve sonuç doğrulaması tamamlandı.
 
 **Amaç:** Çok kullanıcılı bilginin cold-start koşullarında kişisel veriye katkısını ölçmek.
 
 **Yapılacak işler**
 
-- [ ] Global/genel modeli değerlendirme katılımcısı hariç diğer katılımcılarda eğit.
-- [ ] Personal-only modeli yalnızca değerlendirme kullanıcısının önceki kayıtlarında eğit.
-- [ ] Kişiselleştirilmiş modeli diğer katılımcılar ve kullanıcının önceki kayıtlarıyla, kişisel örneklere daha yüksek ağırlık vererek yeniden eğit; bunu sinir ağı fine-tuning'i olarak adlandırma.
-- [ ] Kişisel örnek ağırlığını yalnızca doğrulama katılımcılarında seç; kişisel geçmiş özelliklerini yalnızca geçmişten hesapla.
-- [ ] Kayıt bulunan ilk N = 1, 3, 7, 14 günü geçmiş, sonraki yedi günü test olarak kullan; sınırda bir pencere boşluk ve aralıkların örtüşmemesi kuralını Hamza'nın bölmeleriyle doğrula.
-- [ ] N + 7 kayıt gününden az verisi olan katılımcıları ilgili koşuldan çıkar; pencere boşluğu ve geçerli veri kapsamından doğan ek dışlamaları da raporla.
-- [ ] Aynı koşuldaki üç yaklaşımı aynı test verisinde karşılaştır; geçmiş uzunluğuna göre değişen katılımcı gruplarını ve etiket sayılarını belirt.
-- [ ] Soğuk başlangıç katkısını ve kişiselleştirmenin genel modele göre farkını kullanıcı bazında ve toplu olarak analiz et; yetersiz/tek sınıflı kişisel eğitim koşullarını gizleme.
-- [ ] Proxy ve geri bildirim sonuçlarını ayrı tut; pilot çıktısı varsa Hamza'yla uyumu incele. Yaklaşık bir haftalık pilotu 14 günlük kişiselleştirmenin kanıtı sayma.
+- [x] Genel modeli her katta ayrılmış 176 genel eğitim katılımcısının uygun kayıtlarıyla eğit.
+- [x] Personal-only modeli yalnızca değerlendirme katılımcısının erişilebilir geçmiş kayıtlarıyla eğit.
+- [x] Weighted modeli aynı genel havuz ve ilgili kişinin geçmişini ağırlıklandırarak eğit.
+- [x] Ağırlığı ve karar eşiklerini yalnızca iç doğrulamada seç. Kişisel geçmiş özelliklerinin ilgili bilgi kesimindeki eşliğini denetle.
+- [x] Sabit test haftasından hemen önceki 1, 3, 7 ve 14 günü uygula. Ham olayları izinli zaman aralıklarından yeniden oynatarak girdi, hedef ve kanıt zamanlarını doğrula. İlk N gün ve değişken test haftası ikincil tasarımlardır. [Yöntem ve sayımlar](personalization_protocol.md)
+- [x] 21 ardışık gün ve günlük izleme kapsamı kurallarını uygula. Boşluk, sınır, geç etiket ve eksik eğitim nedenlerini kaydet.
+- [x] Her üç kolu ortak test pencerelerinde karşılaştır. Ortak A, N'ye göre üçlü B ve daha geniş General–Weighted C kapsamlarını raporla.
+- [x] Kişi düzeyi ve toplu farkları, eşlenik güven aralıklarını ve eğitim kapsamını raporla.
+
+Tam koşu 32 dk 49 sn sürdü. 124 kişilik ortak kohortta Weighted'ın 14 günlük AP farkının %95 güven aralığı sıfırı kapsadı ve istatistiksel üstünlük gösterilemedi. Yedi günlük ikincil bulgu keşif niteliğindedir. Personal-only, geçmiş arttıkça iyileşti ve dört sürede de kişi ortalaması AP'de General'in gerisinde kaldı. Kayıtlı tahminlerden metrikler bağımsız hesaplandı, 2.402 modelin kaydetme/yükleme eşliği ve 67 önceki dosyanın bütünlüğü doğrulandı. Python paketinde 123 test geçti. Pilot geri bildirimi ayrı sonuç olarak tutulur. [Tam deney ve doğrulama](personalization_protocol.md#9-tam-v1-deneyinin-doğrulanmış-sonuçları)
 
 **Bağımlılıklar:** Aşama 4 protokolü ve gerçek veri; yeterli kayıt günü olan katılımcılar; Hamza'nın geçmiş/test ayrımları; Aşama 3 örnek ağırlığı desteği. Geri bildirim doğrulaması, ayrıca yetişkin pilotunun izinli çıktısına bağlıdır.
 
@@ -364,5 +365,5 @@ Fold_1 XGBoost [teslim paketi](mobile_model_export.md) masaüstünde ve Pixel 8 
 - V1 uzun oturum etiketi, sonraki pencereye temas eden oturumun tam süresini ve geçmişe dönük ≤3 saat kabulünü kullanır. Hedef penceresinin dışındaki bilgiye erişebilir; kronolojik ayrımdan önce sınırlı proxy veya etiket erişilebilirlik/sonuç bitiş zamanı belirlenmelidir.
 - V1 sabit proxy eşiklerini korur; önceki araştırma eğitim yüzdeliklerini kullanmıştır. V1 saatleri `ts_raw/1000 + (timezone+1)*3600` ile üretilir; gerçek DST geçmişi doğrulanmadı. Yeni FP/gün paydası yerel tarih, eski deneylerde UTC'dir.
 - `prev_session_s` pencere başlangıcında bitmiş oturumu kullanır; bilinmeyen geçmiş sıfır olabilir. Heartbeat geçerliliği kesintisiz gözlem garantisi değildir. Uygunluk tam kayıt üzerinden geçmişe dönük seçilir; canlı kapsam doğrulaması sayılmaz.
-- `hist_days` ve `valid_days` 48-pencere eşdeğeridir; 1/3/7/14 farklı kayıt günüyle karıştırılmaz. Kişiselleştirme genel/personal-only/ağırlıklı modelleri aynı gelecek test döneminde karşılaştıracaktır.
-- Kullanıcı geri bildirimi ayrı etikettir; proxy ile doğrudan birleştirilmez. SHAP, kalibrasyon, kişiselleştirme ve cihaz testleri açık.
+- `hist_days` ve `valid_days` 48-pencere eşdeğeridir. Kişiselleştirme deneyindeki 1/3/7/14 koşulları ardışık yerel takvim günlerini ve kişi başına aynı test haftasını kullandı.
+- Kullanıcı geri bildirimi ayrı etikettir. SHAP, kalibrasyon ve cihaz doğrulamaları kendi aşamalarında izlenir.
