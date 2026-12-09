@@ -1,6 +1,6 @@
-# Takvim
+# Tarihsel proje takvimi
 
-**Güncel final sunumu 1 Aralık 2026.** Final demosu için Android prototipi `0.8.2` hazır. Doğrulanan işler ve açık araştırma başlıkları [model geliştirme planında](model_development_plan.md) yer alır.
+**27 Kasım ve 1 Aralık 2026 plan kayıtları.** Özgün final hedefi 27 Kasım, daha sonra kaydedilen sunum tarihi 1 Aralık 2026 idi. Android prototipi `0.8.2` demo için hazırlandı. Gerçekleşen çalışmalar [model ve deney kaydında](model_development_plan.md) yer alır.
 
 Aşağıdaki tarihler [uygulama planındaki](concept_note_implementation_plan.pdf) özgün proje hedeflerini gösterir.
 
@@ -27,4 +27,10 @@ Aşağıdaki tarihler [uygulama planındaki](concept_note_implementation_plan.pd
 - **26 Kasım:** Tam sunum taslağının tüm ekiple prova edilmesi.
 - **27 Kasım:** Final sunumu.
 
-Başlangıçtaki paralel işler ve sorumluları [görev dağılımında](task_distribution.md) yer alır. Haftalık gözden geçirmede gerçek ilerleme ve takvim değişiklikleri kaydedilir.
+Tamamlanan çıktılara [proje çalışma alanlarından](task_distribution.md) ulaşılabilir.
+
+## Korunan tarihsel belgeler
+
+- [Concept Note and Implementation Plan](concept_note_implementation_plan.pdf) başlangıç organizasyonunu ve 9–10. sayfalardaki kişi bazlı planlamayı, 10. sayfada görev matrisini içerir. Özgün plan ve yazarlık kaydı korunur. Güncel proje kapsamı [çalışma alanlarında](task_distribution.md) özetlenir.
+- [İlk proje önerisi](idea_proposal.pdf) ve [ilk sunum](idea_proposal_presentation.pdf) özgün ekip ve yazarlık bilgileriyle korunur. [Literatür incelemesi](literature_data_technology_review.pdf) ile [V1 model raporu](model_refinement_test_submission.pdf) tarihsel araştırma kayıtlarıdır.
+- [Veri hazırlama ve keşif raporu](data_preparation_model_exploration.pdf) özgün yazarlık ve sunum kaydıdır. Kaynak katılımcı kodlarının bulunduğu örnek sayfaların görünürlüğü dış paylaşım öncesinde değerlendirme bekliyor. [Önceki denetim](paper_experiments_audit.md#5-gizlilik-lisans-ve-git-geçmişi)

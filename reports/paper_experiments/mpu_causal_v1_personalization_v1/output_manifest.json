@@ -1,0 +1,20 @@
+{
+  "local_manifest_sha256": "7019a686cd4de38a588a771134d9617fd11ce599d5f9b1a5c12174267d60cfac",
+  "report": {
+    "comparisons.csv": "ec3d6f71a0370de90c94517d4b79eb0a95cdb34dea67d5dfef54f0115ba0f115",
+    "coverage.png": "f2a5fe52bcf8aab3867e4b6be5f6f33c6955293e48119887e6f4da641fd84b09",
+    "fixed_general_weighted_curve.csv": "03fd4908cbd7c1fcfb03522d1d8175f3f0bb7e9fd4421029620b85f80180ea28",
+    "historical_natural_comparison.csv": "52365f4d4cb16d0d57d80e1d98faa9441e6d8c36889ef0e90f0513056cabc1db",
+    "historical_physical_comparison.csv": "eee938a4155924c7bb91eeac8e6da79f28cb3a3e023219d8b6f9ff0de25ce55d",
+    "metrics.csv": "bbd7f5e11c4216ba3acae97537108fc69549872bedaaffd81e7c60b80bdad20d",
+    "participant_differences.png": "06c1841e5af59d702f161df7832855753c7e0e347a2db4be3ec73987b66e101b",
+    "performance.png": "7c073ad35c0e94b15ff91655e9af2af0bb8e886ee59ac5e33d214072efbf75b6",
+    "results.json": "edb2468026dea476379dcdfd816a4a232172f735d7f7c4707c72e4d23886c423"
+  },
+  "run": "mpu_causal_v1_personalization_v1",
+  "verified_file_counts": {
+    "local": 4775,
+    "models": 2377,
+    "report": 9
+  }
+}

@@ -1,22 +1,14 @@
 # Raporlar ve sonuçlar
 
-Bu klasör çalışmalar ilerledikçe üretilecek paylaşılabilir çıktılar içindir:
+[Nihai araştırma raporu](../documents/mpu_final_results.md), deney kapsamını, metrikleri, eşlenik güven aralıklarını ve yorum sınırlarını bir araya getirir. Bu dizinde toplulaştırılmış tablolar ve görseller bulunur. Ham veriler, kişi düzeyi tahminler, kimlik eşlemeleri ve hassas manifestler yerelde saklanır.
 
-- Veri envanteri, yeniden kullanım koşulları ve veri kalitesi raporu; proxy etiket yaygınlığı ve eşik duyarlılığı.
-- Başlangıç yöntemleri ve model karşılaştırmaları; 1/3/7/14 gün koşulları, kullanıcı bazlı metrikler, günlük yanlış uyarılar ve SHAP görselleri.
-- Android olay toplama, özellik eşliği, gecikme/bellek/pil ve uçtan uca test bulguları.
-- Yetişkin pilotunun uygulanabilirliği, katılımcı/etiket sayıları ve proxy–geri bildirim uyumu.
-- Ekip raporu ve sunum dosyaları.
+| Rapor grubu | Kapsam |
+| --- | --- |
+| [Nihai ana deney](paper_experiments/mpu_causal_v1_main_v1/results.json) | Temel ve Category_v2 hedefleri için kural ve XGBoost, tarihsel fiziksel pencere kıyasları. |
+| [Operasyonel duyarlılık](paper_experiments/mpu_causal_v1_operational_v1/results.json) | Belirsiz hedeflerin dahil edildiği analiz ve sabit ana modellerle genişletilmiş değerlendirme. |
+| [Nihai kişiselleştirme](paper_experiments/mpu_causal_v1_personalization_v1/results.json) | General, Personal-only ve Weighted karşılaştırmaları. |
+| [Toplu teslim sonuçları](paper_experiments/prediction_delivery_final_v1/) | Doğal kapsam metrikleri ve katılımcı bootstrap aralıkları. |
+| [Tarihsel V1](model_refinement_dataset_v1/results.json) | Dört modelin aynı 330 kişilik kapsamda karşılaştırılması. |
+| [Tarihsel keşif](model_exploration/) · [342 kişi](model_exploration_all_342/) · [eşik deneyi](model_exploration_thresholds/) | Veri hazırlama ve değerlendirme tasarımının ilk sürümleri. |
 
-Her deney raporunda kullanılan veri sürümü, bölme, etiket tanımı, rastgelelik tohumu ve model ayarları belirtilir. Ham kullanım verileri, kişisel kayıtlar ve kimlik eşlemeleri buraya konmaz.
-
-## Mevcut model araştırmaları
-
-- `model_exploration/`: ilk 12 kullanıcı deneyi.
-- `model_exploration_all_342/`: önceki ham veri araştırma adaptörüyle tüm kullanıcılar.
-- `model_exploration_thresholds/`: önceki tablo üzerinde ayrı doğrulama kullanıcılarında karar eşiği seçimi.
-- `model_refinement_dataset_v1/`: İsmail'in yeni tablosunda uygun 330 kullanıcıyla kural, Logistic Regression, Random Forest ve XGBoost karşılaştırması; sınırlı ayar araması, eğitim/doğrulama/test metrikleri ve görseller.
-
-Her klasör toplu JSON/görseller içerir. Yeni deneyin veri, oturum ve proxy tanımı eskilerden farklıdır; klasörler arasındaki skor farkı tek başına model iyileşmesini ölçmez. Aynı yeni deneydeki başlangıç/seçilmiş ayar karşılaştırması esas alınır. Yerel ödev taslakları Git dışında tutulur.
-
-Herkes kendi alanının rapor/sunum bölümünü hazırlar; belgelerin birleştirilmesi ortak sorumluluktur.
+Veri, oturum, hedef ve bölme tanımlarının farklı olduğu deneyleri kendi kapsamlarında okuyun. [Yeniden üretim kaydı](../documents/mpu_final_reproduction.md)

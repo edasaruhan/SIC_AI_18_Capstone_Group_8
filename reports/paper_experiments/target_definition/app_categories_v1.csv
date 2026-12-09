@@ -1,0 +1,71 @@
+package_name,app_name,category,source_url,verification_status,proposed_scope,exclusion_rationale
+com.whatsapp,WhatsApp,messaging,https://play.google.com/store/apps/details?id=com.whatsapp&hl=en,verified_official,candidate,Birincil işlevi mesajlaşma ve iletişim.
+com.facebook.orca,Messenger,messaging,https://play.google.com/store/apps/details?id=com.facebook.orca&hl=en,verified_official,candidate,Facebook ana uygulamasından ayrı iletişim paketi.
+org.telegram.messenger,Telegram,messaging,https://play.google.com/store/apps/details?id=org.telegram.messenger&hl=en,verified_official,candidate,Birincil işlevi mesajlaşma. Kanal ve medya kullanımı paket düzeyinde ayırt edilemez.
+com.android.mms,AOSP Messaging,messaging,https://github.com/aosp-mirror/platform_packages_apps_mms/blob/main/AndroidManifest.xml,verified_historical,candidate,AOSP SMS/MMS arayüzü. Sistem kökeni tek başına kapsam dışı sayılmaz.
+jp.naver.line.android,LINE: Calls & Messages,messaging,https://play.google.com/store/apps/details?id=jp.naver.line.android&hl=en,verified_official,candidate,Mesajlaşma ve uygulama içi arama odaklı.
+com.google.android.talk,Google Hangouts,messaging,https://docs.samsungknox.com/CCMode/G935P_O.pdf,verified_historical,candidate,Samsung'un eski cihaz listesinde Hangouts olarak yer alan iletişim paketi.
+com.viber.voip,Rakuten Viber Messenger,messaging,https://play.google.com/store/apps/details?id=com.viber.voip&hl=en,verified_official,candidate,Mesajlaşma ve uygulama içi arama odaklı.
+com.google.android.apps.messaging,Google Messages,messaging,https://play.google.com/store/apps/details?id=com.google.android.apps.messaging&hl=en,verified_official,candidate,SMS ve mesajlaşma arayüzü.
+com.google.android.apps.maps,Google Maps,navigation_transit,https://play.google.com/store/apps/details?id=com.google.android.apps.maps&hl=en,verified_official,candidate,"Harita, güzergâh ve navigasyon işlevleri."
+com.waze,Waze Navigation & Live Traffic,navigation_transit,https://play.google.com/store/apps/details?id=com.waze&hl=en,verified_official,candidate,Sürüş navigasyonu ve trafik.
+com.tomtom.gplay.navapp,TomTom GO Expert,navigation_transit,https://play.google.com/store/apps/details?id=com.tomtom.gplay.navapp&hl=en,verified_official,candidate,Resmî güncel pakette navigasyon doğrulandı. Tarihsel ürün adı değişebilir.
+com.mapfactor.navigator,MapFactor Navigator,navigation_transit,https://play.google.com/store/apps/details?id=com.mapfactor.navigator&hl=en,verified_official,candidate,GPS navigasyonu.
+com.here.app.maps,HERE WeGo,navigation_transit,https://play.google.com/store/apps/details?id=com.here.app.maps&hl=en,verified_official,candidate,Harita ve navigasyon.
+com.ulmon.android.citymaps2go,CityMaps2Go,navigation_transit,https://play.google.com/store/apps/details?id=com.ulmon.android.citymaps2go&hl=en,verified_official,candidate,Çevrimdışı harita ağırlıklı. Seyahat rehberi kullanımı ayırt edilemez.
+com.citymapper.app.release,Citymapper,navigation_transit,https://play.google.com/store/apps/details?id=com.citymapper.app.release&hl=en,verified_official,candidate,Toplu taşıma ve yolculuk planlama.
+com.spotify.music,Spotify,music_podcast,https://play.google.com/store/apps/details?id=com.spotify.music&hl=en,verified_official,candidate,Müzik ve podcast dinleme odaklı.
+com.sec.android.app.music,Samsung Music,music_podcast,https://play.google.com/store/apps/details?id=com.sec.android.app.music&hl=en,verified_official,candidate,Üreticinin müzik çaları.
+com.google.android.music,Google Play Music,music_podcast,https://docs.samsungknox.com/CCMode/G935P_O.pdf,verified_historical,candidate,Eski Samsung cihaz listesinde Google Play Music. Güncel mağaza yönlendirmesi yeni paketle karıştırılmamalı.
+com.ivoox.app,Podcast & Radio iVoox,music_podcast,https://play.google.com/store/apps/details?id=com.ivoox.app&hl=en,verified_official,candidate,Podcast uygulaması. Radyo ve podcast ayrı gözlenemiyor.
+com.sonyericsson.music,Sony Music,music_podcast,https://play.google.com/store/apps/details?id=com.sonyericsson.music&hl=en,verified_official,candidate,Üreticinin Xperia müzik çaları.
+com.android.music,AOSP Music,music_podcast,https://github.com/aosp-mirror/platform_packages_apps_music/blob/master/AndroidManifest.xml,verified_historical,candidate,AOSP yerleşik müzik çaları.
+com.soundcloud.android,SoundCloud,music_podcast,https://play.google.com/store/apps/details?id=com.soundcloud.android&hl=en,verified_official,candidate,Müzik akışı odaklı.
+com.bambuna.podcastaddict,Podcast Addict,music_podcast,https://play.google.com/store/apps/details?id=com.bambuna.podcastaddict&hl=en,verified_official,candidate,Podcast oynatıcısı.
+deezer.android.app,Deezer,music_podcast,https://play.google.com/store/apps/details?id=deezer.android.app&hl=en,verified_official,candidate,Müzik ve podcast oynatıcısı.
+com.ubercab,Uber,ride_hailing,https://play.google.com/store/apps/details?id=com.ubercab&hl=en,verified_official,review,Araç çağırma. Harita ve toplu taşıma çekirdek kapsamından ayrı karar gerekir.
+com.cabify.rider,Cabify,ride_hailing,https://play.google.com/store/apps/details?id=com.cabify.rider&hl=en,verified_official,review,Araç çağırma. Ulaşım kapsamının bu işlevi içerip içermediği açık.
+tunein.player,TuneIn Radio,radio_audio,https://play.google.com/store/apps/details?id=tunein.player&hl=en,verified_official,review,"Radyo, müzik ve spor ağırlıklı karma ses içeriği. Radyo kapsamı ayrıca kararlaştırılmalı."
+com.melodis.midomiMusicIdentifier,SoundHound,music_discovery,https://play.google.com/store/apps/details?id=com.melodis.midomiMusicIdentifier&hl=en,verified_official,review,Müzik tanıma ve keşif. Dinleme ile eşdeğerliği açık.
+com.skype.raider,Skype,mixed_communication,https://learn.microsoft.com/tr-tr/skype-sdk/skypeuris/skypeuritutorial_androidapps,verified_historical,review,"Arama, görüntülü görüşme ve sohbet. Mesajlaşma kapsamına girip girmediği açık."
+com.android.chrome,Google Chrome,browser,https://play.google.com/store/apps/details?id=com.android.chrome&hl=en,verified_official,keep,Tarayıcı içindeki hizmet veya uygulama içeriği paket adından görülemiyor.
+com.facebook.katana,Facebook,social_multipurpose,https://play.google.com/store/apps/details?id=com.facebook.katana&hl=en,verified_official,keep,Akış ve sosyal ağ işlevleri mevcut. Mesajlaşma oturumu paketten belirlenemiyor.
+com.facebook.lite,Facebook Lite,social_multipurpose,https://play.google.com/store/apps/details?id=com.facebook.lite&hl=en,verified_official,keep,Sosyal ağ ile mesajlaşma aynı paket içinde gözlenebilir.
+com.instagram.android,Instagram,social_multipurpose,https://play.google.com/store/apps/details?id=com.instagram.android&hl=en,verified_official,keep,"Akış, video ve doğrudan mesaj aynı paket içinde."
+com.snapchat.android,Snapchat,social_multipurpose,https://play.google.com/store/apps/details?id=com.snapchat.android&hl=en,verified_official,review,"Kamera, sosyal içerik ve sohbet bir arada. Tarihsel ve işlevsel kapsam kararı gerekli."
+com.twitter.android,X (Twitter),social_multipurpose,https://play.google.com/store/apps/details?id=com.twitter.android&hl=en,verified_official,keep,Sosyal akış ve doğrudan mesaj aynı paketten ayrıştırılamıyor.
+com.badoo.mobile,Badoo,social_multipurpose,https://play.google.com/store/apps/details?id=com.badoo.mobile&hl=en,verified_official,keep,Tanışma ve sohbet içeren çok amaçlı sosyal uygulama.
+com.google.android.youtube,YouTube,general_video,https://play.google.com/store/apps/details?id=com.google.android.youtube&hl=en,verified_official,keep,Genel video ve müzik içeriği paket düzeyinde ayrıştırılamıyor.
+com.google.android.gm,Gmail,email,https://play.google.com/store/apps/details?id=com.google.android.gm&hl=en,verified_official,keep,E-posta uygulaması. Mesajlaşma çekirdek kapsamı SMS ve anlık mesajlaşma olarak öneriliyor.
+com.google.android.googlequicksearchbox,Google,search_multipurpose,https://play.google.com/store/apps/details?id=com.google.android.googlequicksearchbox&hl=en,verified_official,keep,Arama ve keşif arayüzü. İçeriğin türü gözlenemiyor.
+com.android.keyguard,Android Keyguard,system_surface,https://github.com/aosp-mirror/platform_frameworks_base/blob/android-5.1.1_r1/packages/Keyguard/AndroidManifest.xml,verified_historical,keep,Kilit ekranı. Kullanıcının uygulama kategorisine atfedilmemeli.
+com.android.settings,Android Settings,system_surface,https://github.com/aosp-mirror/platform_packages_apps_settings/blob/main/AndroidManifest.xml,verified_historical,keep,Cihaz ayarları. Üç dışlama kategorisinin dışında.
+com.android.contacts,AOSP Contacts,contacts_calls,https://github.com/aosp-mirror/platform_packages_apps_contacts/blob/main/AndroidManifest.xml,verified_historical,keep,Kişiler ve arama yüzeyi. SMS/MMS paketiyle birleştirilmemeli.
+com.google.android.gms,Google Play services,system_surface,https://play.google.com/store/apps/details?id=com.google.android.gms&hl=en,verified_official,keep,Platform hizmetleri. Ön plan olayı bir kullanıcı etkinliğini tek başına doğrulamaz.
+org.pielot.sns2,,unknown,,unverified,review,Yüksek olay sıklığı. Tam paket kimliğine bağlanan açık kaynak bulunamadı.
+org.pielot.sns,,unknown,,unverified,review,Tam paket kimliğine bağlanan açık kaynak bulunamadı.
+com.tuenti.messenger,,unknown,,unverified,review,Tarihsel paket işlevi güvenilir kaynakla doğrulanmadı.
+com.htc.sense.mms,,unknown,,unverified,review,Tam paket kimliği için üretici doğrulaması bulunamadı.
+com.bq.mms,,unknown,,unverified,review,Tam paket kimliği için üretici doğrulaması bulunamadı.
+media.music.musicplayer,,unknown,,unverified,review,Benzer paket adları var. Tam paket için güvenilir kaynak doğrulanmadı.
+com.mediatek.FMRadio,,unknown,,unverified,review,Tam paket ve tarihsel işlev doğrulanmadı. Radyo kapsamı da açık.
+com.tranzmate,Moovit,navigation_transit,https://play.google.com/store/apps/details?id=com.tranzmate&hl=en,verified_official,candidate,Toplu taşıma rotaları ve sefer bilgisi.
+es.ingenia.emt,EMT Málaga,navigation_transit,https://play.google.com/store/apps/details?id=es.ingenia.emt&hl=en,verified_official,candidate,Málaga otobüs rotaları ve sefer bilgisi.
+com.emtmadrid.emt,EMT Madrid,navigation_transit,https://play.google.com/store/apps/details?id=com.emtmadrid.emt&hl=en,verified_official,candidate,Madrid otobüs rotaları ve sefer bilgisi.
+es.metromadrid.metroandroid,Metro de Madrid Official,navigation_transit,https://play.google.com/store/apps/details?id=es.metromadrid.metroandroid&hl=en,verified_official,candidate,Metro ağı ve ulaşım bilgileri.
+es.emtvalencia.emt,EMT Valencia,navigation_transit,https://play.google.com/store/apps/details?id=es.emtvalencia.emt&hl=en,verified_official,candidate,Valencia otobüs rotaları ve sefer bilgisi.
+com.sygic.aura,Sygic GPS Navigation & Maps,navigation_transit,https://play.google.com/store/apps/details?id=com.sygic.aura&hl=en,verified_official,candidate,GPS navigasyonu ve harita.
+com.amazon.mp3,Amazon Music,music_podcast,https://play.google.com/store/apps/details?id=com.amazon.mp3&hl=en,verified_official,candidate,Müzik ve podcast dinleme odaklı.
+com.textra,Textra SMS,messaging,https://play.google.com/store/apps/details?id=com.textra&hl=en,verified_official,candidate,SMS ve MMS arayüzü.
+com.imo.android.imoim,imo,messaging,https://play.google.com/store/apps/details?id=com.imo.android.imoim&hl=en,verified_official,candidate,Anlık mesajlaşma ve uygulama içi arama.
+kik.android,Kik,messaging,https://play.google.com/store/apps/details?id=kik.android&hl=en,verified_official,candidate,Mesajlaşma ve sohbet odaklı.
+com.sec.android.app.sbrowser,Samsung Browser,browser,https://play.google.com/store/apps/details?id=com.sec.android.app.sbrowser&hl=en,verified_official,keep,Tarayıcı içinde yapılan etkinliğin kategorisi gözlenemiyor.
+org.mozilla.firefox,Firefox,browser,https://play.google.com/store/apps/details?id=org.mozilla.firefox&hl=en,verified_official,keep,Tarayıcı içinde yapılan etkinliğin kategorisi gözlenemiyor.
+com.king.candycrushsaga,Candy Crush Saga,game,https://play.google.com/store/apps/details?id=com.king.candycrushsaga&hl=en,verified_official,keep,Oyun paketi.
+com.supercell.clashroyale,Clash Royale,game,https://play.google.com/store/apps/details?id=com.supercell.clashroyale&hl=en,verified_official,keep,Oyun paketi.
+com.wallapop,Wallapop,marketplace,https://play.google.com/store/apps/details?id=com.wallapop&hl=en,verified_official,keep,Alım satım odaklı. Uygulama içi mesajlaşma ayrıştırılamıyor.
+com.microsoft.office.outlook,Microsoft Outlook,email,https://play.google.com/store/apps/details?id=com.microsoft.office.outlook&hl=en,verified_official,keep,E-posta ve takvim uygulaması.
+com.android.browser,AOSP Browser,browser,https://github.com/aosp-mirror/platform_packages_apps_browser/blob/master/AndroidManifest.xml,verified_historical,keep,Tarihsel tarayıcı paketi. İçerik türü gözlenemiyor.
+com.android.email,AOSP Email,email,https://github.com/aosp-mirror/platform_packages_apps_email/blob/master/AndroidManifest.xml,verified_historical,keep,Tarihsel e-posta paketi.
+com.renfe.wsm,,unknown,,unverified,review,Tam tarihsel paket kimliği erişilebilir birincil kaynakla doğrulanmadı.
+org.metrovalencia.app,,unknown,,unverified,review,Tam tarihsel paket kimliği erişilebilir birincil kaynakla doğrulanmadı.

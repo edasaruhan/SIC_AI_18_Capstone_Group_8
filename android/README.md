@@ -1,8 +1,6 @@
 # Android uygulaması
 
-**Ana sorumlu:** Murat Gürel. **Entegrasyon desteği:** Yiğit Kayalı.
-
-Bu klasör, Adaptive Digital Wellbeing Coach projesinin tek modüllü Kotlin ve Jetpack Compose tabanlı Android uygulamasını içerir. Aşamalı geliştirme planı (`M01–M15`), ortak özellik eşlik örnekleri (`F01–F12`) ve test matrisi (`T01–T25`) için [Android Yol Haritası](ROADMAP.md) belgesine bakabilirsiniz.
+Bu klasör, Adaptive Digital Wellbeing Coach projesinin tek modüllü Kotlin ve Jetpack Compose tabanlı `0.8.2-daily-threshold` Android prototipini içerir. Prototip, tarihsel Dataset V1 fold 1 XGBoost modelini kullanır. [Nihai makale deneyleri](../documents/mpu_final_results.md) ayrı çevrimdışı çalışmalardır. Aşamalı geliştirme planı (`M01–M15`), ortak özellik eşlik örnekleri (`F01–F12`) ve test matrisi (`T01–T25`) için [Android Yol Haritası](ROADMAP.md) belgesine bakabilirsiniz.
 
 ## Uyumlu araç ve sürüm bilgileri
 
@@ -24,10 +22,10 @@ Bu klasör, Adaptive Digital Wellbeing Coach projesinin tek modüllü Kotlin ve 
 ## Paket yapısı (`com.group8.wellbeing`)
 
 - `ui`: Jetpack Compose ekranları, durum modeli ve ViewModel (`MainActivity`, `MainScreen`, `MainViewModel`, `MainUiState`)
-- `data`: Tek merkezli başlangıç yapılandırması (`AppConfig`) ve ileride Room varlıkları ile repository katmanı
-- `usage`: Kullanım erişimi yetki denetimi (`UsageAccessChecker`) ve ileride `UsageStatsManager` olay normalizasyonu
-- `domain`: Uygulama toplama durumları (`CollectionStatus`) ve ileride saf Kotlin oturum/özellik hesaplayıcıları
-- `worker`: Arka plan zamanlama arayüz sınırı (`CollectionScheduler`) ve ileride WorkManager işi
+- `data`: Tek merkezli başlangıç yapılandırması (`AppConfig`) Room varlıkları ve repository katmanı
+- `usage`: Kullanım erişimi yetki denetimi (`UsageAccessChecker`) ve `UsageStatsManager` olay normalizasyonu
+- `domain`: Uygulama toplama durumları (`CollectionStatus`) ve saf Kotlin oturum/özellik hesaplayıcıları
+- `worker`: Arka plan zamanlama arayüz sınırı (`CollectionScheduler`) ve WorkManager işi
 - `inference`: Model adaptörü ve ortak 7 özellik vektörü sınırı (`FeatureVector`, `Predictor`)
 
 ## Kurulum ve derleme adımları
@@ -87,6 +85,8 @@ Aynı emülatörde Durum ekranı kapalıyken `0.8.2` APK'sının periyodik WorkM
 
 ## Çalışma ve doğrulama kaydı
 
+Tablo, her ara sürümdeki kanıt ve açık kontrolleri o tarihteki durumuyla kaydeder. Güncel doğrulama kapsamı [kabul test matrisinde](ROADMAP.md) özetlenmiştir.
+
 | Tarih | Sürüm / Dal | Görev | Uygulanan kontroller | Durum ve notlar |
 | --- | --- | --- | --- | --- |
 | 2026-11-24 | `0.1.0-m01` (`feat/android-m01-setup`) | M01 Proje kurulumu | `./gradlew assembleDebug`, `./gradlew testDebugUnitTest` (`AppConfigTest`), emülatör (`Medium Phone API 37.0`) | Temiz Gradle derlemesi, birim testi ve emülatörde ilk ekran + elle deneme akışı doğrulandı. Gerçek Android cihaz kurulumu (T01 gerçek cihaz kabulü) fiziksel telefon testine bırakıldı. |
@@ -95,6 +95,6 @@ Aynı emülatörde Durum ekranı kapalıyken `0.8.2` APK'sının periyodik WorkM
 | 2026-11-24 | `0.4.0-m04` (`feat/android-m01-setup`) | M04 Room yerel veri modeli ve tekrar güvenliği | `./gradlew assembleDebug`, `./gradlew testDebugUnitTest` (`EventFingerprintTest`, `MainViewModelTest` — 19/19 test geçti) | 7 ayrı Room tablosu (`raw_usage_events`, `collection_batches`, `feature_windows`, `predictions`, `reminder_events`, `feedbacks`, `app_settings`), SHA-256 `EventFingerprint` + benzersiz indekslerle tekrar koruması (T05), `withTransaction` atomik kayıt ve checkpoint güncellemesi (T06), 7 günlük ham olay temizliği ve dışa aktarılmış şema (`schemas/.../1.json`) eklendi. |
 | 2026-11-24 | `0.5.0-m05-m10` (`feat/android-m01-setup`) | M05, M06, M07 ve M10 Oturum, 7 özellik, kalite ve Python eşliği | `./gradlew assembleDebug`, `./gradlew testDebugUnitTest` (`FeatureParityTest` F01–F12, T07–T14 — 31/31 test geçti) ve Python `src/data/mpu_pipeline.py` çapraz doğrulaması | Saf Kotlin `SessionReconstructor` (3 saat nedensel sınır, tekrarlı unlock filtresi, süreklilik sınırı, eksik başlangıç tespiti) ve `FeatureWindowCalculator` (`screen_s`, `sessions_started`, `longest_run_s`, `app_switches`, `prev_session_s`, `hour`, `dow`, `WindowQualityStatus`, UTC + yerel `ZoneId` ofset) tamamlandı. `mpu_pipeline.py` ile F01–F09 örneklerinde 0,000 sn farkla birebir eşleşti (Kapı C). |
 | 2026-11-24 | `0.6.0-m09-m13` (`feat/android-m01-setup`) | M09 Dönem ayrıntısı / geri bildirim ve M13 dışa aktarım | `./gradlew assembleDebug`, `./gradlew testDebugUnitTest` (`ExportFormatterTest`, `MainViewModelTest` — 33/33 test geçti) | Tamamlanan 30 dakikalık dönemlerin Room kaydı, açık zaman aralıklı Evet/Hayır/Atla/Cevapsız geri bildirim ekranı (T17, çift tıklama korumalı), 30 günlük saklama temizliği ve depolama izni gerektirmeyen SAF ZIP (`manifest.json`, `feature_windows.csv`, `feedbacks.csv`, ham paket adları hariç) dışa aktarımı (T24) eklendi (Kapı B). |
-| 2026-11-24 | `0.7.0-m08-m12` (`feat/android-m01-setup`) | M08 WorkManager, M11 model sınırı ve M12 hatırlatma politikası | `./gradlew assembleDebug`, `./gradlew testDebugUnitTest` (`BackgroundQueryWindowPlannerTest`, `ReminderAndInferencePolicyTest` — 40/40 test geçti) | 15 dakikalık tekil `WorkManager` işi (`UsageCollectionWorker`, `BackgroundQueryWindowPlanner`, duraklatmada/silmede iptal), sürüm ve kalite doğrulamalı `PredictionRunner` (`DisabledPredictor` varsayılan kapalı, şema uyumsuzluğu reddi T19, 5 dk sonrası gecikmiş mod T15) ve sınırlandırılmış `ReminderPolicy` (günlük 3 sınır, 60 dk bekleme, 23:00–08:00 sessiz saat, bastırma nedeni kaydı T21, ayrı kapatma eylemi T18) tamamlandı. Gerçek model eşliği (T20) Kaan/Yiğit model teslimine, 24 saatlik cihaz denemesi (T25, T16) fiziksel Android telefona bırakıldı. |
+| 2026-11-24 | `0.7.0-m08-m12` (`feat/android-m01-setup`) | M08 WorkManager, M11 model sınırı ve M12 hatırlatma politikası | `./gradlew assembleDebug`, `./gradlew testDebugUnitTest` (`BackgroundQueryWindowPlannerTest`, `ReminderAndInferencePolicyTest` — 40/40 test geçti) | 15 dakikalık tekil `WorkManager` işi (`UsageCollectionWorker`, `BackgroundQueryWindowPlanner`, duraklatmada/silmede iptal), sürüm ve kalite doğrulamalı `PredictionRunner` (`DisabledPredictor` varsayılan kapalı, şema uyumsuzluğu reddi T19, 5 dk sonrası gecikmiş mod T15) ve sınırlandırılmış `ReminderPolicy` (günlük 3 sınır, 60 dk bekleme, 23:00–08:00 sessiz saat, bastırma nedeni kaydı T21, ayrı kapatma eylemi T18) tamamlandı. Gerçek model eşliği (T20), ONNX model entegrasyonundan sonraya bırakıldı. T25 ve T16 fiziksel cihaz doğrulaması gerektiriyordu. |
 | 2026-11-24 | `0.7.1-device-check` (`feat/android-m01-setup`) | M14 İlk gerçek cihaz doğrulaması ve APK kurulum yönlendirmesi | Fiziksel Android cihazda debug APK kurulumu + canlı okuma, `./gradlew assembleDebug`, `./gradlew testDebugUnitTest` (40/40 test geçti) | Fiziksel Android telefonda kurulum, katılım onayı, Kısıtlı Ayarlar + Kullanım Erişimi, bildirim izni, canlı olay okuma (`149` olay, `3` sorgu), 30 dakikalık dönem üretimi (`4` pencere), kullanıcı geri bildirimi (`2` yanıt) ve 15 dk WorkManager planlaması doğrulandı (T01 gerçek cihaz kabulü geçti; 24 saatlik T25 denemesi başlatıldı). Uygulamaya Android 13+ "Uygulama Bilgilerini Aç" yönlendirmesi eklendi. |
-| 2026-11-29 | `0.8.1-glance-fix` (`fix/android-glance-quality`) | M14 24 saatlik cihaz denemesi (T25) ve Glance kalite düzeltmesi | Fiziksel Android cihazda 46 saatlik (`92` pencere, `50` yanıt) deneme + `./gradlew assembleDebug testDebugUnitTest` (41/41 test geçti) | Gerçek cihaz denemesinde kilit açılmadan ekranın yanıp sönmesinin (`SCREEN_INTERACTIVE -> SCREEN_NON_INTERACTIVE`, Glance) yanlışlıkla `MISSING_SESSION_START` işaretlediği tespit edilip `SessionReconstructor` içinde `glanceTimestampsMs` olarak ayrıldı ve birim testiyle doğrulandı. Kaan'ın XGBoost ONNX (`0.8.0-m11-m12`) ve bildirim entegrasyonu üzerine temizce uygulandı. |
+| 2026-11-29 | `0.8.1-glance-fix` (`fix/android-glance-quality`) | M14 24 saatlik cihaz denemesi (T25) ve Glance kalite düzeltmesi | Fiziksel Android cihazda 46 saatlik (`92` pencere, `50` yanıt) deneme + `./gradlew assembleDebug testDebugUnitTest` (41/41 test geçti) | Gerçek cihaz denemesinde kilit açılmadan ekranın yanıp sönmesinin (`SCREEN_INTERACTIVE -> SCREEN_NON_INTERACTIVE`, Glance) yanlışlıkla `MISSING_SESSION_START` işaretlediği tespit edilip `SessionReconstructor` içinde `glanceTimestampsMs` olarak ayrıldı ve birim testiyle doğrulandı. Tarihsel V1 XGBoost ONNX (`0.8.0-m11-m12`) ve bildirim entegrasyonu üzerine temizce uygulandı. |

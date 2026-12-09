@@ -1,8 +1,8 @@
-"""Bounded general-model refinement on the team's prepared dataset_v1.
+"""Bounded general-model refinement on the prepared Dataset V1 table.
 
 Run: python -m src.models.refinement_exploration
-Reuses the existing participant split/threshold policy. This model-side research
-does not replace Hamza's final evaluation or Ismail's data processing pipeline.
+Reuses the existing participant splits and threshold-selection policy. Reads the
+prepared table and writes historical model-evaluation outputs.
 """
 
 import argparse

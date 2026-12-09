@@ -1,14 +1,9 @@
 # Python kaynak kodu
 
-| Klasör | İçerik | Ana sorumlu |
-| --- | --- | --- |
-| `data/` | Olay okuma/temizleme, oturum çıkarımı, 30 dakikalık pencereler, özellikler ve proxy etiketler | İsmail |
-| `models/` | Sabit kural ve lojistik regresyon, Random Forest/XGBoost eğitimi, kişiselleştirme | Kaan |
-| `evaluation/` | Katılımcı/zaman temelli bölmeler, sızıntı kontrolleri, metrikler ve deney karşılaştırmaları | Hamza |
-| `integration/` | Model dışa aktarımı, ortak girdi/çıktı dönüşümleri ve Python/Android eşlik kontrolleri | Yiğit |
+| Klasör | Kapsam |
+| --- | --- |
+| [`data/`](data/) | Özgün V1 ve nihai MPU olay işleme, oturum, pencere, özellik ve vekil hedef üreticileri. |
+| [`models/`](models/) | Model sarmalayıcıları, eğitim ve değerlendirme girişleri, kişiselleştirme, bootstrap, teslim ve mobil dışa aktarım. |
+| `evaluation/`, `integration/` | Başlangıç yer tutucuları. Çalışan değerlendirme ve dışa aktarım kodu `models/`, cihaz tarafı entegrasyon `android/` altında bulunur. |
 
-`models/` altında baseline modeller, Random Forest/XGBoost sarmalayıcıları, ham veriyle yapılmış araştırma deneyleri ve hazırlanmış `dataset_v1` tablosunu tüketen `refinement_exploration.py` bulunur. Sonuncusu veri hazırlama hattını değiştirmeden model tarafında şema/hedef kontrolü, eğitim, doğrulamada ayar seçimi ve araştırma sonuçları üretir; Hamza'nın nihai değerlendirme altyapısı değildir.
-
-Tekrar kullanılacak kod burada, keşif defterleri `notebooks/` altında tutulur. Kaynak kod olan `src/models/` ile yerel üretilmiş modellerin konumu `models/` ayrıdır. Güncel ilerleme [model geliştirme planında](../documents/model_development_plan.md), ortak yöntem kararları [geliştirme notlarında](../documents/development_notes.md) tutulur.
-
-Veri hazırlama betiği `src/data/mpu_pipeline.py`, İsmail Hakkı Sarıoğlan tarafından hazırlanmıştır ve gönderilen dosyadan değiştirilmeden eklenmiştir. Ham veriler bu betikle birlikte paylaşılmaz.
+`mpu_pipeline.py` özgün V1 üreticisidir. `build_mpu_causal_v1.py` nihai çevrimdışı veri paketini üretir. `refinement_exploration.py` tarihsel V1 model karşılaştırmasının giriş noktasıdır. Nihai deney girişleri ve yerel kaynakları [yeniden üretim kaydında](../documents/mpu_final_reproduction.md) listelenir. Model ağırlıkları ve ham arşiv yerelde tutulur.

@@ -1,0 +1,13 @@
+comparison,component,jointly_observed,unresolved,old_positive,new_positive,zero_to_zero,zero_to_one,one_to_zero,one_to_one
+historical_to_final_base,any,356918,0,40451,40425,316372,95,121,40330
+historical_to_final_category_v2,any,356918,0,28691,28690,328142,85,86,28605
+final_base_to_category_v2,long,356813,105,28404,22020,328409,0,6384,22020
+final_base_to_category_v2,night,356047,871,7844,7055,348203,0,789,7055
+final_base_to_category_v2,rapid,356918,0,9220,3373,347698,0,5847,3373
+final_base_to_category_v2,any,356918,0,40425,28690,316493,0,11735,28690
+historical_to_final_base,long,356828,90,28414,28419,328345,69,64,28350
+historical_to_final_base,night,356047,871,7958,7844,348056,33,147,7811
+historical_to_final_base,rapid,356918,0,9202,9220,347698,18,0,9202
+historical_to_final_category_v2,long,356813,105,21987,22020,334766,60,27,21960
+historical_to_final_category_v2,night,356096,822,7142,7055,348923,31,118,7024
+historical_to_final_category_v2,rapid,356918,0,3362,3373,353545,11,0,3362

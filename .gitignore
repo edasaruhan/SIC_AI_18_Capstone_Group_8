@@ -20,6 +20,11 @@ htmlcov/
 models/**
 !models/.gitkeep
 
+# Yerel araştırma doğrulama kayıtları ve kişi düzeyi aykırı değerler
+/reports/paper_experiments/mpu_causal_v1_main_v1/manifest.json
+/reports/paper_experiments/mpu_causal_v1_operational_v1/manifest.json
+/reports/paper_experiments/mpu_causal_v1_personalization_v1/participant_differences.png
+
 # Yerel ödev taslağı
 /reports/model_exploration_submission.txt
 /reports/model_refinement_submission.txt

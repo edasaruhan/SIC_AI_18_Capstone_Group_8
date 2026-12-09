@@ -1,6 +1,6 @@
-# Geliştirme notları
+# Geliştirme notları — tarihsel tasarım
 
-**30 Kasım 2026 uygulama notu.** V1 genel model karşılaştırması ve fold 1 XGBoost'un ONNX teslimi tamamlandı. Android `0.8.2`, kullanıcı geri bildiriminden günlük karar eşiği uyarlamasını uygular. Skor eşliği ve arka plan işi emülatörde doğrulandı. Cihazda XGBoost yeniden eğitilmez. Aşağıdaki üç yaklaşımın karşılaştırması ve SHAP çalışması açık araştırma işleridir. [Model geliştirme planı](model_development_plan.md) · [V1 deney kaydı](../reports/model_refinement_dataset_v1/results.json) · [Android doğrulaması](../android/README.md#günlük-kişisel-eşik)
+**30 Kasım 2026 uygulama notu.** V1 genel model karşılaştırması ve fold 1 XGBoost'un ONNX teslimi tamamlandı. Android `0.8.2`, kullanıcı geri bildiriminden günlük karar eşiği uyarlamasını uygular. Skor eşliği ve arka plan işi emülatörde doğrulandı. Cihazda XGBoost yeniden eğitilmez. Bu tarihte üç kollu çevrimdışı karşılaştırma ve SHAP çalışması açıktı. Üç kollu karşılaştırma daha sonra tamamlandı. SHAP çalışması için doğrulanmış çıktı yok. [Nihai sonuçlar](mpu_final_results.md) [Model geliştirme planı](model_development_plan.md) · [V1 deney kaydı](../reports/model_refinement_dataset_v1/results.json) · [Android doğrulaması](../android/README.md#günlük-kişisel-eşik)
 
 V1 sabit kaynak proxy eşiklerini korur. Uzun oturum etiketi pencere dışına uzanabildiği için kronolojik eğitim ve test ayrımında etiketin erişilebilir olduğu zaman dikkate alınmalıdır.
 
@@ -50,9 +50,9 @@ Genel modelin cihazda çalıştırılması hedeflenir. ONNX Runtime Mobile adayd
 
 Python ve Android özellik çıkarımı ortak sentetik örneklerle karşılaştırılır. Hatırlatmalarda günlük üst sınır ve sessiz saatler bulunur; kullanıcı kapatabilir, duraklatabilir veya tamamen devre dışı bırakabilir.
 
-## İlk ortak veri biçiminde netleştirilecekler
+## Başlangıç veri biçiminde açık olan kararlar
 
-Yiğit koordinasyonunda İsmail, Kaan, Hamza ve Murat kendi bileşenleri açısından aşağıdakileri netleştirir. Alan adları ve değerleri henüz kesinleşmemiştir; kararlar bu bölüme yazılacaktır.
+Bu tablo başlangıç taslağındaki açık kararları kaydeder. Uygulanan sözleşmeler [nihai veri yöntemi](mpu_causal_v1.md) ve [mobil model paketinde](mobile_model_export.md) belgelenmiştir.
 
 | Konu | Netleştirilecek karar |
 | --- | --- |
