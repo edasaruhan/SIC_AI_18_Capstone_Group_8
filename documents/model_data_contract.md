@@ -1,8 +1,8 @@
 # Model veri sözleşmesi — zaman ve aday özellik taslağı
 
-**11 Kasım 2026 durum notu:** Bu belge ortak arayüz için taslaktır. Yeni araştırma, İsmail’in `dataset_v1` kaynak adlarını kullanır: `screen_s`, `sessions_started`, `longest_run_s`, `app_switches`, `prev_session_s`, `hour`, `dow`. `prev_session_s` ve saat alanları pencere başlangıcına aittir; aşağıdaki taslak alanlara sessizce eşlenmez. V1 sabit proxy eşikleriyle çalışılmıştır; uzun oturum etiketi pencere dışındaki bitişe bağlı olabilir. Bu farklar ve açık kararlar [güncel planda](model_development_plan.md) kayıtlıdır; taslak nihai veri sözleşmesi sayılmaz.
+**11 Kasım 2026 durum notu:** Bu, ortak arayüzün tarihsel taslağıdır. Özgün V1 araştırmasında `dataset_v1` alanları kullanıldı: `screen_s`, `sessions_started`, `longest_run_s`, `app_switches`, `prev_session_s`, `hour`, `dow`. `prev_session_s` ve saat alanları pencere başlangıcına aittir; aşağıdaki taslak alanlara sessizce eşlenmez. V1 sabit proxy eşikleriyle çalışılmıştır; uzun oturum etiketi pencere dışındaki bitişe bağlı olabilir. Bu farklar ve açık kararlar [geliştirme kaydında](model_development_plan.md) kayıtlıdır; taslak nihai veri sözleşmesi sayılmaz.
 
-**Durum:** Taslak; ortak veri şeması veya ekip tarafından onaylanmış entegrasyon sözleşmesi değildir.
+**Güncel referanslar:** Uygulanan çevrimdışı ve mobil sözleşmeler [nihai veri yöntemi](mpu_causal_v1.md) ve [mobil model paketi](mobile_model_export.md) belgelerinde yer alır.
 
 Bu belge [model planının](model_development_plan.md) Aşama 1'deki zaman ilişkisi ve aday özellik şeması işlerinin çıktısıdır. [Geliştirme notlarındaki](development_notes.md) tamamlanan pencere → sonraki pencere kuralını zaman örnekleriyle açıklar. Bölüm 7'deki alan adı, sıra, tip ve birimler model tarafı önerileridir; gerçek tablo veya Android ile henüz doğrulanmadı. Proxy eşikleri ve mobil çıktı formatı açık kalır.
 
@@ -40,7 +40,7 @@ Aşağıdaki saatler aynı gün ve tek bir sabit saat referansında yalnızca a�
 | W1 | 10:30 | 11:00 | 11:00 | 11:30 |
 | W2 | 11:00 | 11:30 | 11:30 | 12:00 |
 
-W0 için 10:00 olayı özellik penceresindedir; 10:29:59 da bu pencerededir. Tam 10:30 olayı özellik penceresine girmez; hedef penceresinin başlangıcındadır. Tam 11:00 olayı W0'ın hedef penceresinde değildir. Oturumların pencere sınırında nasıl bölüştürüleceği bu örnekle kesinleşmez; İsmail ve Murat ile ortak özellik hesaplama kararı gerekir.
+W0 için 10:00 olayı özellik penceresindedir; 10:29:59 da bu pencerededir. Tam 10:30 olayı özellik penceresine girmez; hedef penceresinin başlangıcındadır. Tam 11:00 olayı W0'ın hedef penceresinde değildir. Oturumların pencere sınırında nasıl bölüştürüleceği bu örnekle kesinleşmez; Veri üretimi ve cihaz tarafı özellik hesabı için ortak sınır tanımı gerekir.
 
 W0'ın 10:30–11:00 arasındaki kullanım süresini veya o döneme ilişkin sonradan gelen yanıtı W0 girdisine eklemek geleceği kullanır. Özellik penceresinden tahmin edilen proxy sonucu ile gerçekleşen kullanıcı değerlendirmesi ayrıca ilişkilendirilmeli; yanıt zamanı, değerlendirdiği zaman aralığı yerine konmamalıdır.
 
@@ -48,23 +48,23 @@ W0'ın 10:30–11:00 arasındaki kullanım süresini veya o döneme ilişkin son
 
 Kaynak protokol kişiselleştirmede geçmiş ile test arasında bir pencere boşluk bırakılmasını ve özellik/sonuç aralıklarının örtüşmemesini ister. Bu örnekte **W0 eğitimdeyse W1'i doğrudan teste koymak uygun değildir**: W0'ın hedefi ile W1'in özellik aralığı aynıdır. W1 örneğini sınırda dışarıda bırakıp W2'yi testte başlatmak bu yerel örtüşmeyi kaldırır.
 
-Bu gösterim Hamza'nın kullanıcı/zaman temelli bölme kodunun yerine geçmez. Grup ayrımı, N günlük kişisel geçmiş ve sonraki yedi günlük testin gerçek kayıt kapsamı ayrıca doğrulanmalıdır. Pencere atlamak tek başına genel modelde kullanıcı sızıntısını önlemez.
+Bu gösterim uygulanmış katılımcı ve zaman ayrımı kontrollerinin yerine geçmez. Grup ayrımı, N günlük kişisel geçmiş ve sonraki yedi günlük testin gerçek kayıt kapsamı ayrıca doğrulanmalıdır. Pencere atlamak tek başına genel modelde kullanıcı sızıntısını önlemez.
 
-Kayıt boşluğu “telefon kullanılmadı” anlamına gelmez. Özellik veya hedef penceresinin kaydı yetersizse sıfır özellik/negatif etiket üretilmesi varsayılmaz. Geçerli pencere kapsamı, eksik oturum ve aradaki kayıpsız ardışıklık koşulları İsmail ve Hamza ile netleştirilene kadar gerçek tablo üzerinde tam sözleşme doğrulaması yapılamaz.
+Kayıt boşluğu “telefon kullanılmadı” anlamına gelmez. Özellik veya hedef penceresinin kaydı yetersizse sıfır özellik/negatif etiket üretilmesi varsayılmaz. Geçerli pencere kapsamı, eksik oturum ve aradaki kayıpsız ardışıklık koşulları belirlenene kadar gerçek tablo üzerinde tam sözleşme doğrulaması yapılamaz.
 
 ## 5. Açık kararlar ve bağımlılıklar
 
-| Karar | Şu anki bilgi / gereken çıktı | Bağlantılı sorumlular |
+| Karar | Taslak aşamasındaki bilgi / gereken çıktı | İlgili çalışma alanı |
 | --- | --- | --- |
-| Pencere sınırı ve hizalama | 30 dakika sabit. Yarı açık aralık taslak öneri; hangi zaman referansına göre hizalanacağı ve sınır olaylarının uygulaması henüz onaylanmadı. | İsmail, Hamza, Yiğit; cihaz tarafında Murat |
-| Zaman temsili | Ham zaman damgasıyla sıralama ve açık yerel saat dönüşümü gerekli. Birim, saat dilimi, yerel saat değişimleri ve ortak saklama biçimi henüz belirlenmedi. | İsmail, Yiğit, Murat |
-| Kayıt günü | Deneyler kayıt bulunan günlere dayanır. Günün saat dilimi, kısmi gün ve yeterli kayıt kapsamı tanımı henüz belirlenmedi. | İsmail, Hamza |
-| Veri erişilebilirliği | Geçmiş bilgi şartı kesin. Geç gelen olay/geri bildirim ve gerçek Android iş gecikmesinde pencerenin işlenme politikası açık. | İsmail, Murat, Yiğit; değerlendirmede Hamza |
-| Özellik ve eksiklik kuralları | Bölüm 7'de ad/sıra/tip/birim ve eksik/geçersiz değer taslağı var. Kesinleştirmek için örnek tablo, oturum bölüştürme ve cihazda üretilebilirlik doğrulaması gerekli. | İsmail, Kaan, Yiğit; cihazda üretilebilirlik için Murat |
-| Proxy tanımı | Sonraki pencere hedeflenir; göstergelerin eşikleri, gece aralığı, birleştirme kuralı ve sürümü açık. | Kaan ve İsmail; protokol kontrolü için Hamza |
-| Tahmin ve değerlendirme arayüzü | Olasılık/skor/karar, kimlik ve zaman metaverisinin kesin alanları henüz tanımlanmadı. | Kaan, Yiğit, Hamza |
+| Pencere sınırı ve hizalama | 30 dakika sabit. Yarı açık aralık taslak öneri; hangi zaman referansına göre hizalanacağı ve sınır olaylarının uygulaması henüz onaylanmadı. | Veri hazırlama, değerlendirme, entegrasyon |
+| Zaman temsili | Ham zaman damgasıyla sıralama ve açık yerel saat dönüşümü gerekli. Birim, saat dilimi, yerel saat değişimleri ve ortak saklama biçimi henüz belirlenmedi. | Veri hazırlama ve mobil entegrasyon |
+| Kayıt günü | Deneyler kayıt bulunan günlere dayanır. Günün saat dilimi, kısmi gün ve yeterli kayıt kapsamı tanımı henüz belirlenmedi. | Veri hazırlama ve değerlendirme |
+| Veri erişilebilirliği | Geçmiş bilgi şartı kesin. Geç gelen olay/geri bildirim ve gerçek Android iş gecikmesinde pencerenin işlenme politikası açık. | Veri hazırlama, mobil entegrasyon ve değerlendirme |
+| Özellik ve eksiklik kuralları | Bölüm 7'de ad/sıra/tip/birim ve eksik/geçersiz değer taslağı var. Kesinleştirmek için örnek tablo, oturum bölüştürme ve cihazda üretilebilirlik doğrulaması gerekli. | Özellik çıkarımı, modelleme ve mobil eşlik |
+| Proxy tanımı | Sonraki pencere hedeflenir; göstergelerin eşikleri, gece aralığı, birleştirme kuralı ve sürümü açık. | Hedef üretimi, modelleme ve değerlendirme |
+| Tahmin ve değerlendirme arayüzü | Olasılık/skor/karar, kimlik ve zaman metaverisinin kesin alanları henüz tanımlanmadı. | Modelleme, entegrasyon ve değerlendirme |
 
-Bu bağımlılıklar ekipten yanıt alınmış gibi sunulmaz. Bölüm 7, Kaan'ın model girdisi önerisidir; diğer sorumluların kodu veya ortak şema bu belgeyle değiştirilmez.
+Bölüm 7, model girdisi için başlangıç önerisini kaydeder. Uygulanan şemalar yukarıda bağlantılıdır.
 
 ## 6. Bu taslağın doğrulaması
 
@@ -102,7 +102,7 @@ Bu tablo yalnızca `X(t)` adaylarıdır. Kullanıcı kimliği, zaman aralıklar�
 - Yeni kullanıcıda geçmiş yoksa kişisel sapma `null` kalır. Önceki geçerli oturum bilinmiyorsa oturum süresi `null` kalır. Bunlar yeni kullanıcının tüm örneklerini otomatik silmek için gerekçe değildir; Aşama 2'de geçmiş yetersizliğini destekleyen ön işleme kararı gerekir.
 - Gece aralığı/saat dilimi belirlenmemişse gece etkinliği hesaplanmış kabul edilmez. Gece dışında geçerli bir penceredeki sıfır ile tanımı bilinmeyen `null` ayrıdır.
 - Negatif sayım/süre, kesirli sayım, aralık dışı saat/gün, sonsuz değer ve ekran aktif toplamını aşan gece süresi geçersizdir. `NaN` sonlu bir ölçüm değildir; kullanılacak tablo biçiminde eksikliği temsil ederse `null` ile aynı eksiklik anlamına gelmelidir.
-- Geçersiz değerler sessizce kırpılmaz, yuvarlanmaz veya sıfıra çevrilmez. Alan/satır gerekçesiyle işaretlenir; düzeltme/dışlama ve pencere geçerliliği İsmail/Hamza girdileriyle kesinleşir. Aşama 2'de seçilecek imputasyon/ölçekleme yalnızca eğitim verisinde öğrenilir; kullanıcılar arasında geleceğe bakan doldurma yapılmaz.
+- Geçersiz değerler sessizce kırpılmaz, yuvarlanmaz veya sıfıra çevrilmez. Alan/satır gerekçesiyle işaretlenir; düzeltme/dışlama ve pencere geçerliliği veri ve değerlendirme sözleşmesiyle kesinleşir. Aşama 2'de seçilecek imputasyon/ölçekleme yalnızca eğitim verisinde öğrenilir; kullanıcılar arasında geleceğe bakan doldurma yapılmaz.
 - Gerekli alanın tabloda hiç bulunmaması, mevcut alandaki `null` ile aynı durum değildir. Modelin seçilmiş özellik listesine göre ad/sıra uyumu açıkça doğrulanmalıdır; sütun sırası tesadüfen doğru kabul edilmez.
 
 ### Sentetik şema örnekleri

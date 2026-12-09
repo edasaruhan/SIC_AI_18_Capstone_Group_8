@@ -6,7 +6,7 @@
 
 ## Ortam ve kaynak eşliği
 
-Çalışan ortam Python **3.11.15**, **Darwin arm64**. Kurulu 29 Python dağıtımının eksiksiz sürüm listesi `pip freeze --all` ile kaydedildi. Bu liste platforma özgü sistem kütüphanelerini ve kurulum dosyası karmalarını kapsamaz. XGBoost için uyumlu OpenMP çalışma zamanı, bootstrap için C++17 derleyicisi gerekir. ONNX ek bağımlılıkları çevrimdışı araştırma için gerekli değildir. [Tam sürüm listesi](mpu_final_environment.txt) · [Ortam kurulumu](../README.md#python-ortamı-ve-testler)
+Çalışan ortam Python **3.11.15**, **Darwin arm64**. Kurulu 29 Python dağıtımının eksiksiz sürüm listesi `pip freeze --all` ile kaydedildi. Bu liste platforma özgü sistem kütüphanelerini ve kurulum dosyası karmalarını kapsamaz. XGBoost için uyumlu OpenMP çalışma zamanı, bootstrap için C++17 derleyicisi gerekir. ONNX ek bağımlılıkları çevrimdışı araştırma için gerekli değildir. [Tam sürüm listesi](mpu_final_environment.txt) · [Ortam kurulumu](../README.md#setup-and-reproduction)
 
 | Yerel kayıt | Doğruladığı kapsam |
 | --- | --- |
@@ -17,6 +17,17 @@
 | `data/research_release_evidence/` | Güncelleme öncesi belge kopyaları, özgün paket README ve SHA-256 listesi, korunan dosyaların başlangıç karmaları |
 
 Üretim anındaki yöntem belgelerinin karma doğrulamasında kapsamlı kopyalara bakın. Kişiselleştirme protokolü için `data/research_release_evidence/documents/mpu_causal_v1_personalization.md` altındaki özgün kopyayı kullanın. Güncel belge, deney kesimini değiştirmeden açıklar. Teslimin özgün `verification.json` kaydı paket içinde korunur. [Kişiselleştirme protokolü](mpu_causal_v1_personalization.md)
+
+## Dokümantasyon revizyonunda kaynak karmaları
+
+İki Python dosyasında yalnız modül açıklaması tarafsız teknik anlatıma dönüştürüldü. Modül açıklamaları çıkarıldığında Python AST'leri aynıydı ve açıklamalardan sonraki kaynak baytları birebir eşleşti. Aşağıdaki kayıt, dondurulmuş deney manifestlerinden ayrıdır.
+
+| Dosya | Denetlenen SHA-256 | Dokümantasyon revizyonu SHA-256 |
+| --- | --- | --- |
+| `src/models/dataset_v1.py` | `4d11438d7ea2f306dc7e7c519257cdb9834e232c66600778efb20f9b2f355a21` | `99c3a53b832597f8e0934226e6d1b3a51cef94f816c7af89e763350e7566c9d7` |
+| `src/models/refinement_exploration.py` | `e5ed5d5cd5f22dc623374c06c254711b6d5bce3f825c38fac0a73571f955843e` | `cf928ca407298b1cc7009a47c5883f632b68babfd37ea497fccb7875ac43b40d` |
+
+Özgün deney manifestleri ve makbuzlar denetlenen sürüme aittir. Tarihsel kaynak karmalarını veya kayıtlı çalışmanın üretici imzasını doğrulamak için ayrı bir yerel çalışma kopyasında `cbc3c35a1c93ffdf999cdd9e984854243e3cf415` commit’indeki kaynakları kullanın. Güncel dosyalardaki teknik açıklamalar yeni bir araştırma koşusu anlamına gelmez.
 
 ## Komutlar ve girdiler
 

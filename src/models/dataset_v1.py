@@ -1,4 +1,4 @@
-"""Validate and consume Ismail's prepared table without changing his pipeline."""
+"""Validate and load the prepared Dataset V1 table for modeling."""
 
 import hashlib
 import json

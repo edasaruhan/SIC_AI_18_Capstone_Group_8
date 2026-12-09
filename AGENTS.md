@@ -1,14 +1,9 @@
 # Repo çalışma kuralları
 
-- Her yeni oturumda `README.md`, `documents/task_distribution.md`, `documents/development_notes.md`, `documents/model_development_plan.md` ve işin ilgili klasör belgelerini oku. Takvim için `documents/schedule.md`, yöntem ayrıntıları için mevcut araştırma ve uygulama planı PDF'lerini kullan.
-- Koda başlamadan Git durumunu, mevcut kodu/testleri ve planın tamamlanan işlerini incele; repo ile planın tutarlılığını doğrula. Mevcut kodu okumadan yeniden yazma.
-- Kaan'ın ana sorumluluğu model geliştirme ve kişiselleştirmedir. İsmail'in veri işleme, Hamza'nın değerlendirme, Murat'ın Android ve Yiğit'in entegrasyon sorumluluğunu koru. Başka bir alanda değişiklik gerekiyorsa önce bağımlılığı ve önerilen değişikliği açıkla; kullanıcı izni olmadan kapsamı genişletme.
-- Başka ekip üyelerinin değişikliklerini silme veya üzerlerine yazma. Çakışan değişikliklerde mevcut çalışmayı koruyarak kullanıcıyla netleştir.
-- Her değişikliği proje hedefi ve plandaki görevle ilişkilendir. Gereksiz dosya, altyapı, model, teknoloji veya özellik ekleme. Büyük mimari değişiklikler için kullanıcı onayı al.
-- İşleri küçük ve doğrulanabilir parçalara ayır. Kod geliştirme aşamalarında çalıştırılabilir kod ve uygun testler üret; belge değişikliklerinde içerik ve bağlantı tutarlılığını kontrol et.
-- Gerçek veriyle doğrulanmamış sonuçları başarılı deney olarak sunma. Sentetik testleri gerçek veri performansından, proxy etiketleri kullanıcı geri bildiriminden ayrı raporla.
-- Bir görevi ancak gereken kod, test veya doğrulanmış çıktı mevcutsa tamamlandı olarak işaretle. İlerlemeyi tarihe veya çalışma süresine göre belirleme.
-- Veri ya da ekip çıktısı eksikse bağımlılığı kaydet; sorumluluk sınırları içindeki bağımsız işlerle devam et. Geçici varsayımları kesin karar gibi sunma.
-- Her çalışma sonunda `documents/model_development_plan.md` dosyasındaki mevcut işi, durumu, kanıtları, kararları ve sıradaki adımı güncelle; kullanıcıya tamamlanan işi ve doğrulama sonucunu özetle.
-- Public repo belgelerinde deney amacı, yöntem, doğrulanmış sonuçlar ve açık teknik işleri kısa tut. Rapor biçimlendirme, geçici taslaklar, kullanıcı onayları ve commit/push adımları gibi oturum ayrıntılarını ilerleme günlüğüne ekleme.
-- Commit ve push için kullanıcı onayı al; önceki bir işlemin onayını sonraki çalışmalara otomatik taşıma.
+- Çalışmaya [README](README.md), [nihai araştırma sonuçları](documents/mpu_final_results.md), [yeniden üretim kaydı](documents/mpu_final_reproduction.md) ve ilgili klasör belgeleriyle başlayın. Git durumunu, mevcut kodu ve testleri inceleyin. Araştırma ve Android prototipinin sürümlerini ayrı izleyin.
+- Mevcut çalışmayı koruyun. Değişiklikleri küçük, gerekçeli ve doğrulanabilir tutun. Kapsamı genişletmeden önce bağımlılıkları açıklayın ve büyük mimari değişiklikler için onay alın.
+- Dondurulmuş araştırma yöntemlerini, bölmeleri, hiperparametreleri, eşikleri, modelleri ve sonuçları koruyun. Yetkili bir yeniden üretimde veri ve ortam sürümlerini kaydedin, ayrı çıktı yolları kullanın ve manifest karmalarını doğrulayın.
+- Kod değişiklikleri için uygun mevcut testleri çalıştırın. Belge değişikliklerinde içerik, sürüm ve göreli bağlantı tutarlılığını kontrol edin. Sentetik kontrolleri gerçek veri performansından, vekil etiketleri kullanıcı geri bildiriminden ayrı raporlayın.
+- Ham veri, satır düzeyi tahminler, pilot kayıtları, kimlik eşlemeleri, özel anahtarlar ve hassas manifestler yerelde kalır. Dış aktarım kapsamını doğrulayın. Tarihsel belgelerdeki bilinen gizlilik konuları [yeniden üretim kaydında](documents/mpu_final_reproduction.md#bekleyen-veri-paylaşımı-konusu) izlenir.
+- Tarihsel deney protokollerini ve bağımsız denetimleri özgün kayıt olarak koruyun. Güncel durumu ilgili belgede doğrulanmış kanıtla anlatın. Başlangıç planlarını ve doğrulaması eksik işleri tamamlanmış sonuçlar olarak sunmayın.
+- Commit ve push için ayrı kullanıcı onayı alın. Önceki onayı sonraki işlemlere taşımayın.

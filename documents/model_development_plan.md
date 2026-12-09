@@ -1,16 +1,16 @@
-# Model geliştirme ve kişiselleştirme planı
+# Model geliştirme ve deney kaydı
 
-**Ana sorumlu:** Kaan Özsoy. Bu dosya model geliştirme hedeflerini, doğrulanmış sonuçları ve açık teknik işleri izler.
+Bu dosya tamamlanan model araştırmasını, yöntem kararlarını ve geliştirme sırasında kaydedilen deney kanıtlarını bir araya getirir. İlk aşama planı ve doğrulama günlükleri tarihsel kayıtlardır.
 
 ## Mevcut çalışma durumu
 
 | Alan | Güncel kayıt |
 | --- | --- |
-| Current Stage | Araştırma eğitimleri tamamlandı. Nihai sonuçlar ve yerel tahmin teslimi doğrulandı. |
-| Current Task | Araştırma geliştirme kapandı. Nihai yöntem belgeleri, toplu raporlar ve yerel yeniden üretim kaynakları sürüm envanterinde kayıtlı. |
-| Last Completed Task | 2.395 tamamlanmış fit, üç ana CSV'de 1.286.921 dış test kaydı ve 36 tamamlayıcı katılımcı bootstrap aralığı doğrulandı. |
-| Next Action | Satır düzeyi dış paylaşım yetkisini ve tarihsel PDF örneklerinin görünürlüğünü yetkili kapsamda değerlendir. |
-| Current Blockers | Yerel teknik teslim için engel yok. Katılımcı düzeyinde dış paylaşım yetkisi ayrı değerlendirilir. |
+| Araştırmanın durumu | Araştırma eğitimleri tamamlandı. Nihai sonuçlar ve yerel tahmin teslimi doğrulandı. |
+| Nihai sürüm | Araştırma geliştirme kapandı. Nihai yöntem belgeleri, toplu raporlar ve yerel yeniden üretim kaynakları sürüm envanterinde kayıtlı. |
+| Doğrulanan çıktılar | 2.395 tamamlanmış fit, üç ana CSV'de 1.286.921 dış test kaydı ve 36 tamamlayıcı katılımcı bootstrap aralığı doğrulandı. |
+| Açık değerlendirme | Satır düzeyi dış paylaşım yetkisini ve tarihsel PDF örneklerinin görünürlüğünü yetkili kapsamda değerlendir. |
+| Yerel ve dış teslim | Yerel araştırma paketi doğrulandı. Katılımcı düzeyinde dış aktarım yetkisi açık. |
 
 ## Makale — Birleşik sonuçlar ve nihai yerel teslim
 
@@ -42,9 +42,11 @@ Nihai ortak kapsam 330 kişi ve 356.918 çifttir. Üç katın her birinde 176 e�
 
 `mpu_causal_v1_final` yalnız eksik App paketlerini atlayan ana sayacı kullanır. İlk oturum sınırlı sayaç ve ilk nedensel paket tarihsel olarak korunur. Nihai kişiselleştirme takvimi, aynı fark yeniden doğrulanırken son doğrulanmış farkı taşır. Saat kalibrasyonu, oturumlar ve hedeflerin belirsizlik kontrolü ilk nedensel sürümle eşleşti.
 
-Ana ortak deneyde 330 kişi ve 356.918 hedef çifti, kural bazlı duyarlılıkta 330 kişi ve 361.950 çift var. Kişiselleştirmede 162 zaman-uygun kişi ve 48.998 test penceresi var. Dört geçmiş süresinde ve üç kolda ortak kapsam 122 kişi ve 37.132 pencere. Donmuş üyelik, fiziksel anahtarlar ve boş Category_v2 sözlüğü eşliği doğrulandı. 143 test geçti, ONNX gerektiren iki mevcut mobil test atlandı. İlk paket, özgün deneyler ve ham veri korunuyor. Araştırma eğitimi ve performans kıyası henüz yapılmadı. [Karar kaydı ve sonuçlar](mpu_causal_v1.md)
+Ana ortak deneyde 330 kişi ve 356.918 hedef çifti, kural bazlı duyarlılıkta 330 kişi ve 361.950 çift var. Kişiselleştirmede 162 zaman-uygun kişi ve 48.998 test penceresi var. Dört geçmiş süresinde ve üç kolda ortak kapsam 122 kişi ve 37.132 pencere. Donmuş üyelik, fiziksel anahtarlar ve boş Category_v2 sözlüğü eşliği doğrulandı. 143 test geçti, ONNX gerektiren iki mevcut mobil test atlandı. İlk paket, özgün deneyler ve ham veri korunuyor. Bu veri hazırlama aşamasını nihai eğitim ve karşılaştırmalar izledi. [Sonuçlar](mpu_final_results.md) [Karar kaydı ve sonuçlar](mpu_causal_v1.md)
 
-## Makale — Bağımsız bilimsel ve teknik denetim
+## Makale — Özgün V1’in bağımsız bilimsel ve teknik denetimi
+
+Bu bölüm ilk denetimin inceleme anındaki bulgularını kaydeder. Nihai yöntem ve teslim, [ayrı nihai denetimde](paper_experiments_final_audit.md) değerlendirildi.
 
 Kayıtlı dış test tahminlerinden V1 için F1 0,526881, AP 0,541978 ve FP/katılımcı-gün 2,350094 doğrulandı. Category_v2 için aynı ölçütler sırasıyla 0,509756, 0,482537 ve 1,562409. Kişiselleştirmede 124 kişilik ortak kohortta 14 günlük Weighted − General AP farkı +0,002981 olarak yeniden hesaplandı. Kayıtlı %95 güven aralığı [−0,000156, +0,007022] sıfırı kapsıyor. Aralığın uçları tarihsel kayıttan aktarıldı.
 
@@ -58,9 +60,9 @@ Kayıtlı dış test tahminlerinden V1 için F1 0,526881, AP 0,541978 ve FP/kat�
 ## Kaynaklar ve kapsam
 
 - [README](../README.md): Araştırma sorusu, proje kapsamı ve başlangıç yapısı.
-- [Görev dağılımı](task_distribution.md): Kaan'ın model sorumluluğu ve ekip destek ilişkileri.
+- [Proje çalışma alanları](task_distribution.md): Araştırma ve prototip çıktıları.
 - [Geliştirme notları](development_notes.md): Veri, etiket, değerlendirme ve mobil kısıtlar.
-- [Takvim](schedule.md): Ekip teslim bağlamı; bu dosyadaki ilerleme tamamlanmış iş ve doğrulamaya göre tutulur.
+- [Tarihsel takvim](schedule.md): Başlangıçta hedeflenen aşamalar.
 - [Veri](../data/README.md), [kaynak kod](../src/README.md), [raporlar](../reports/README.md) ve [bağımlılıklar](../requirements.txt): Mevcut çalışma alanları ve başlangıç araçları.
 - [Literatür, veri ve teknoloji incelemesi](literature_data_technology_review.pdf) ile [uygulama planı](concept_note_implementation_plan.pdf): Ayrıntılı yöntem ve araştırma sınırlılıkları.
 
@@ -68,9 +70,9 @@ Araştırma sorusu: Çok kullanıcılı veriden öğrenilen bilgi, kişiselleşt
 
 İlk kaynak 342 katılımcılı Mobile Phone Use Dataset'tir; ilişkili yayın 337 kullanıcıyı analiz eder. Veri setinde doğrudan istenmeyen kullanım etiketi yoktur. Tamamlanan 30 dakikalık pencerenin özellikleri sonraki pencerenin yoğun kullanım proxy sonucunu tahmin eder. Kullanıcı geri bildirimi ayrı bir etiket kaynağıdır. Proje farkındalık desteğidir; tanı, tedavi veya bağımlılık azalması iddiası üretmez.
 
-Başlangıç yöntemleri sabit kural ve Logistic Regression; ana modeller Random Forest ve XGBoost'tur. Kişiselleştirme, kişisel geçmişe daha yüksek örnek ağırlığı vererek ortak veride yeniden eğitimle sınanır. LSTM, yeni model aileleri, backend, ekran görüntüsü veya kaydırma analizi bu planın ilk kapsamına eklenmez. Genel model prototipi için ONNX paketi doğrulandı. Cihaz çalışması Aşama 7'de açık.
+Başlangıç yöntemleri sabit kural ve Logistic Regression; ana modeller Random Forest ve XGBoost'tur. Kişiselleştirmede, kişisel geçmişe daha yüksek örnek ağırlığı verilerek ortak veride yeniden eğitim sınandı. LSTM, yeni model aileleri, backend, ekran görüntüsü veya kaydırma analizi bu planın ilk kapsamına eklenmez. Tarihsel V1 modelinin ONNX paketi ve emülatörde skor eşliği doğrulandı. Fiziksel cihazdaki eşdeğer model doğrulaması açık kaldı.
 
-İlk repo incelemesinde yalnızca README ve yer tutucular vardı. Bu başlangıç gözlemidir; güncel kod/deney kanıtları üst takip tablosunda ve günlükte yer alır. 11 Kasım'da İsmail'in gönderdiği hazırlanmış veri ve üretim betiği de incelendi; diğer ekip bileşenlerinin tamamlandığı varsayılmadı.
+İlk repo incelemesinde yalnızca README ve yer tutucular vardı. Bu başlangıç gözlemidir; güncel kod/deney kanıtları üst takip tablosunda ve günlükte yer alır. 11 Kasım'da hazırlanmış V1 verisi ve özgün üretim betiği incelendi.
 
 ## İlerleme ölçütleri
 
@@ -78,7 +80,7 @@ Bir iş, ilgili kod, test veya doğrulanmış çıktı mevcut olduğunda tamamla
 
 ## Makale — Uygulama kategorisine göre hedef tanımı
 
-**6 Aralık 2026 · Durum.** Aşama 4'ün kategori dışlamalı hedefi ve V1'e karşı kontrollü XGBoost karşılaştırması doğrulandı. Kişiselleştirme ve özgün V1 katılımcı tahmin dışa aktarımı açık.
+**6 Aralık 2026 · Tarihsel deney kaydı.** Kategori dışlamalı hedef ve V1'e karşı kontrollü XGBoost karşılaştırması doğrulandı. Kişiselleştirme ve tahmin teslimi daha sonra tamamlandı.
 
 ### Sabit karşılaştırma zemini
 
@@ -173,25 +175,29 @@ Ortalama precision 0,5204'ten 0,5206'ya, recall 0,5355'ten 0,5002'ye değişti. 
 
 `python -m src.models.category_target_experiment` komutunun `preflight`, `train`, `evaluate` ve `verify` aşamaları sırasıyla çalıştırılır. Tekrar için kullanılmamış bir `--run-name` verilir. Yerel `data/processed/paper_experiments/target_definition/category_v2_xgboost/` dizininde bölmeler, tahminler ve katılımcı metrikleri bulunur. `models/paper_experiments/target_definition/category_v2_xgboost/` dizininde üç model ve dondurulan seçim kaydı bulunur. Veri, sözlük, üretici ve bölme karmaları, ortam, süreler ve ayarlar deney kayıtlarındadır.
 
+## Başlangıç geliştirme aşamaları
+
+Aşağıdaki maddeler başlangıç planını, o tarihteki doğrulama ölçütlerini ve ilerleme işaretlerini korur. İşaretler tarihsel durumu gösterir. Tamamlanan çevrimdışı deneylerin kanıtı [nihai sonuçlarda](mpu_final_results.md), prototipin kanıtı [Android doğrulama kaydında](../android/ROADMAP.md) yer alır. SHAP, yaş grubu analizi ve kapsamlı gerçek cihaz/pilot doğrulaması tamamlanmış çıktı olarak kaydedilmedi.
+
 ## Aşama 1 — Problem ve veri sözleşmesi
 
-**Durum:** `In Progress`
+**Plan kaydı:** Aşama içi kontrol listesi.
 
 **Amaç:** Tahmin problemini, modelin tükettiği tabloyu ve ürettiği çıktıyı ortak ve sınanabilir biçimde tanımlamak.
 
-**Yapılacak işler**
+**Özgün kontrol listesi**
 
 - [x] Tamamlanan pencere → sonraki pencere hedefini; özellik, tahmin ve sonuç zamanlarını örnek zaman çizelgesiyle doğrula. Pencere sınırı, saat dilimi ve kayıt günü tanımındaki açık kararları ayır. Kanıt: [zaman sözleşmesi taslağı](model_data_contract.md); sentetik doğrulama kaydı aşağıdaki günlükte.
-- [x] İsmail'in üreteceği özelliklerin ad, sıra, veri tipi, birim, eksiklik ve geçersiz pencere kurallarını taslaklaştır; sadece Python/Android'de ortak hesaplanabilir özellikleri esas al. Kanıt: [aday özellik şeması](model_data_contract.md#7-aday-özellik-şeması). Taslak tamamlandı; gerçek veri ve Android eşliği henüz doğrulanmadı.
-- [ ] Kaan–İsmail işbirliğiyle proxy göstergelerini, eğitimde seçilecek eşikleri, gece aralığını ve etiket sürümünü netleştir; proxy ile gerçek istenmeyen kullanım arasındaki sınırlılığı kaydet.
-- [ ] Tahmin olasılığı/skoru, karar etiketi, karar eşiği ve model sürümü için Yiğit'le girdi/çıktı sözleşmesini netleştir; sabit kuralın çıktı anlamını ayrıca belirt.
-- [ ] Hamza'nın bölmeleri için kullanıcı kimliği, özellik/sonuç aralıkları ve geçmiş uygunluğu metaverisini tanımla; kimlik ve hedef sütunlarının yanlışlıkla özellik yapılmasını önle.
+- [x] Aday özelliklerin ad, sıra, veri tipi, birim, eksiklik ve geçersiz pencere kurallarını taslaklaştır; sadece Python/Android'de ortak hesaplanabilir özellikleri esas al. Kanıt: [aday özellik şeması](model_data_contract.md#7-aday-özellik-şeması). Taslak tamamlandı; gerçek veri ve Android eşliği henüz doğrulanmadı.
+- [ ] Proxy göstergelerini, eğitimde seçilecek eşikleri, gece aralığını ve etiket sürümünü netleştir; proxy ile gerçek istenmeyen kullanım arasındaki sınırlılığı kaydet.
+- [ ] Tahmin olasılığı/skoru, karar etiketi, karar eşiği ve model sürümü için girdi/çıktı sözleşmesini netleştir; sabit kuralın çıktı anlamını ayrıca belirt.
+- [ ] Katılımcı ve zaman ayrımları için kullanıcı kimliği, özellik/sonuç aralıkları ve geçmiş uygunluğu metaverisini tanımla; kimlik ve hedef sütunlarının yanlışlıkla özellik yapılmasını önle.
 - [ ] Aynı pencere etiketi, gelecekten kişisel ortalama/geri bildirim, ön işlemenin tüm veriye uygulanması ve sınırdaki örtüşmeler gibi sızıntı risklerini kaydet.
-- [ ] İsmail, Hamza ve Yiğit'ten beklenen çıktıları ve kesinleşmemiş kararları bu plana işle; sentetik sözleşme örnekleriyle bağımsız ilerlenebilecek kısmı belirle.
+- [ ] Veri, değerlendirme ve entegrasyona bağlı çıktıları ve kesinleşmemiş kararları kaydet; sentetik sözleşme örnekleriyle bağımsız ilerlenebilecek kısmı belirle.
 
-**Bağımlılıklar:** İsmail'in örnek tablosu ve veri kalitesi bilgisi; Hamza'nın bölme gereksinimleri; Yiğit'in ortak format koordinasyonu; Murat'ın özelliklerin cihazda üretilebilirliğine dair girdisi. Taslak hazırlanabilir; ekip çıktıları olmadan nihai şema onaylanmış sayılmaz.
+**Bağımlılıklar:** Örnek veri tablosu, kalite bilgisi, bölme gereksinimleri, ortak format ve özelliklerin cihazda üretilebilirliği. Nihai şema bu bileşenlerin doğrulanmasına bağlıydı.
 
-**İlgili dosyalar:** [Geliştirme notları](development_notes.md), [veri notu](../data/README.md), [model veri sözleşmesi taslağı](model_data_contract.md), bu plan; ileride gerekirse `tests/fixtures/` altında sentetik örnekler. İsmail'in `src/data/`, Hamza'nın `src/evaluation/` ve Yiğit'in `src/integration/` alanları bağımlılıktır; değişiklikleri ayrıca kapsamlandırılır.
+**İlgili dosyalar:** [Geliştirme notları](development_notes.md), [veri notu](../data/README.md), [model veri sözleşmesi taslağı](model_data_contract.md), bu plan; ileride gerekirse `tests/fixtures/` altında sentetik örnekler. Veri hazırlama, değerlendirme ve entegrasyon bağımlılıkları ayrıca kapsamlandırıldı.
 
 **Tamamlanma kriterleri:** Zaman ilişkisi, özellik/çıktı şeması, proxy tanımı ve sürümü, eksik/geçersiz kayıt kuralları ve bölme metaverisi belgelenmiş; ilgili ekip girdileriyle doğrulanmış; uygulamayı etkileyen açık kararlar çözümlenmiş olmalı. Yalnızca taslak üretmek aşamayı tamamlamaz.
 
@@ -205,7 +211,7 @@ Kullanıcı önceliğiyle, Aşama 1'in nihai ekip doğrulaması beklenmeden yap�
 
 **Amaç:** Ana modellerin karşılaştırılacağı sabit kural ve Logistic Regression yöntemlerini çalıştırılabilir, ortak arayüzlü bir başlangıca dönüştürmek.
 
-**Yapılacak işler**
+**Özgün kontrol listesi**
 
 - [x] İlk çalışan Python ortamını ve kullanılan bağımlılık sürümlerini doğrula; ortamla ilgili gereken değişikliği ayrıca kapsamlandır. Baseline için yerel `.venv`, Python 3.11.15; sürümler günlükte kayıtlı, `pip check` başarılı.
 - [x] Aşama 1 sözleşmesine göre eğitim ve tahmin arayüzlerini kur; hedef/kimlik sütunları, özellik sırası ve uyumsuz girdiler için açık kontroller ekle. `fit`, `predict_scores`, `predict`; adla seçim ve kontrollü sıralama, açık girdi/etiket hataları.
@@ -214,7 +220,7 @@ Kullanıcı önceliğiyle, Aşama 1'in nihai ekip doğrulaması beklenmeden yap�
 - [x] Eğitim ve tahmini küçük sentetik tabloyla çalıştır; model bazında olasılık/skor ve karar çıktısını doğrula. Demo: 48 eğitim satırı, 8 yeni sentetik tahmin; sonraki pencere oyuncak etiketi ayrı üretiliyor.
 - [x] Özellik sırası, eksik/yanlış tip, sınır değerleri ve tek sınıflı eğitim durumu için anlamlı testler ekle; elde edilen sonucu bu plana kaydet. `37 passed`; yalnızca model testleri, katılımcı/zaman değerlendirmesi değil.
 
-**Bağımlılıklar:** Kullanılabilir sözleşme taslağı; gerçek veri deneyi için İsmail'in uygun özellik/etiket tablosu ve Hamza'nın bölmeleri. Kesinleşmeyen sözleşmeyle sentetik çalışma yapılırsa geçici kararlar işaretlenir; nihai entegrasyon gibi sunulmaz.
+**Bağımlılıklar:** Kullanılabilir sözleşme taslağı; gerçek veri deneyi için uygun özellik ve hedef tablosu ile doğrulanmış bölmeler. Kesinleşmeyen sözleşmeyle sentetik çalışma yapılırsa geçici kararlar işaretlenir; nihai entegrasyon gibi sunulmaz.
 
 **İlgili dosyalar:** `src/models/`, model testleri için `tests/`, sentetik girdiler için `tests/fixtures/`, keşif gerekiyorsa `notebooks/`; [requirements.txt](../requirements.txt) ortam doğrulamasının kaynağıdır.
 
@@ -230,7 +236,7 @@ Tamamlanma model tarafındaki ortak API, örnek ağırlığı, test ve gerçek g
 
 **Amaç:** Random Forest ve XGBoost'u baseline'larla aynı veri ve arayüz düzeninde tekrar üretilebilir biçimde eğitmek.
 
-**Yapılacak işler**
+**Özgün kontrol listesi**
 
 - [x] Model Exploration için Random Forest'ı mevcut iki baseline ile aynı gerçek veri araştırmasında çalıştır; ayarları ve kanıtları kaydet. Kanıt: [deney kodu](../src/models/real_data_exploration.py) ve [sonuçlar](../reports/model_exploration/results.json). XGBoost ve ana modellerin nihai ortak API'si bu işlemde tamamlanmadı.
 - [x] Random Forest ve XGBoost'u ortak `fit`, `predict_proba`, `predict_scores`, `predict` arayüzüne bağla. Kanıt: `src/models/tree_models.py`; yapılandırılabilir özellikler, eğitim medyanı/eksiklik göstergeleri ve ayrı karar eşiği.
@@ -240,7 +246,7 @@ Tamamlanma model tarafındaki ortak API, örnek ağırlığı, test ve gerçek g
 - [x] RF sınıf ağırlığı yalnızca fitting etiketlerinden; XGBoost scale_pos_weight=1. Tuning yalnızca ayrı doğrulama kullanıcılarında; test skorundan ayar seçimi ve seçim sonrası refit yok.
 - [x] Çalışan komut, 21 sınırlı model fit'i, 86 test, sürümler, toplu sonuçlar ve yerel model/satır çıktıları kaydedildi. Kanıt: `reports/model_refinement_dataset_v1/` ve aşağıdaki günlük.
 
-**Bağımlılıklar:** Aşama 2 arayüzü ve ortamı; gerçek veri eğitimi için İsmail'in tablo/etiket sürümü ve Hamza'nın doğrulanmış bölmeleri.
+**Bağımlılıklar:** Aşama 2 arayüzü ve ortamı; gerçek veri eğitimi için veri ve hedef sürümü ile doğrulanmış bölmeler.
 
 **İlgili dosyalar:** `src/models/`, `tests/`, yerel model çıktıları için `models/`, paylaşılabilir deney kayıtları için `reports/`.
 
@@ -250,31 +256,31 @@ Tamamlanma model tarafındaki ortak API, örnek ağırlığı, test ve gerçek g
 
 ## Aşama 4 — Model değerlendirme ve karşılaştırma
 
-**Durum:** `In Progress`
+**Plan kaydı:** Aşama içi kontrol listesi.
 
-**Amaç:** Hamza'nın değerlendirme düzeninde bütün modelleri aynı koşullarla karşılaştırmak; genelleme ve sızıntı risklerini görünür kılmak.
+**Amaç:** Ortak değerlendirme düzeninde bütün modelleri aynı koşullarla karşılaştırmak; genelleme ve sızıntı risklerini görünür kılmak.
 
-**Yapılacak işler**
+**Özgün kontrol listesi**
 
-- [x] Kullanıcı onayıyla, Hamza'nın nihai düzeni yerine geçmeyen ilk araştırma karşılaştırmasını üret: 12 kullanıcı, 3 katlı GroupKFold, eğitim-katı proxy eşikleri, üç model, metrikler ve OOF görselleri. Kanıtlar `reports/model_exploration/` altında; kullanıcı bazlı ve satır düzeyindeki çıktılar yerel `data/processed/model_exploration/` altında.
+- [x] İlk keşif karşılaştırması üretildi: 12 kullanıcı, 3 katlı GroupKFold, eğitim-katı proxy eşikleri, üç model, metrikler ve OOF görselleri. Kanıtlar `reports/model_exploration/` altında; kullanıcı bazlı ve satır düzeyindeki çıktılar yerel `data/processed/model_exploration/` altında.
 - [x] Aynı araştırmayı mevcut 342 kullanıcının tamamına genişlet; kapsam/dışlama sayılarını, kullanıcı ayrımını ve model sonuçlarını doğrula. Kanıt: [tam veri raporu](../reports/model_exploration_all_342/results.json), `data/processed/model_exploration_all_342/` yerel çıktıları ve 53 başarılı test. Önceki alt küme raporlarının üzerine yazılmadı.
 - [x] LR/RF karar eşiklerini ayrı doğrulama kullanıcılarında seç; aynı eğitilmiş modelin 0,50 kontrolü ile seçilen eşiğini dış test kullanıcılarında karşılaştır. Kanıt: [eşik çalışması](../reports/model_exploration_thresholds/results.json), 63 test, yerel bölme ve doğrulama kayıtları. Proxy/kalite duyarlılığı veya nihai bildirim bütçesi çözülmüş sayılmaz.
-- [x] Kullanıcının yeni veri/XGBoost talebiyle v1 üzerinde dört yöntemi aynı kullanıcı ayrımlarıyla karşılaştır; ilk ayar/0,50 kontrolünü doğrulamada seçilen ayarla aynı deney içinde karşılaştır. Eğitim/doğrulama/test, kullanıcı metrikleri ve toplu görseller mevcut. Bu model araştırması Hamza'nın nihai protokolünün yerine geçmez; yaş kırılımı yapılmadı.
-- [ ] Hamza'nın katılımcıya göre gruplanmış ve zaman temelli bölmelerini kullan; alternatif bir değerlendirme altyapısını izinsiz kurma.
+- [x] V1 üzerinde dört yöntemi aynı kullanıcı ayrımlarıyla karşılaştır; ilk ayar/0,50 kontrolünü doğrulamada seçilen ayarla aynı deney içinde karşılaştır. Eğitim/doğrulama/test, kullanıcı metrikleri ve toplu görseller mevcut. Yaş kırılımı yapılmadı.
+- [ ] Katılımcıya göre gruplanmış ve zaman temelli bölmeleri kullan.
 - [ ] Eğitim/doğrulama/test kullanıcılarını ve özellik/sonuç aralıklarını kontrol et; genel modelin test kullanıcısını eğitimde görmediğini doğrula.
-- [ ] Precision, recall, F1, PR-AUC ve confusion matrix çıktıları ile gerekli karşılaştırma görsellerini Hamza'nın metrik düzeninden elde et.
-- [ ] Kullanıcı bazlı sonuçları, ortalamaları, günlük yanlış uyarıları ve geçerli örnek/gün sayılarını raporla; yanlış uyarı tanımını ve gün paydasını Hamza ile netleştir.
+- [ ] Precision, recall, F1, PR-AUC ve confusion matrix çıktıları ile gerekli karşılaştırma görsellerini ortak metrik düzeninden elde et.
+- [ ] Kullanıcı bazlı sonuçları, ortalamaları, günlük yanlış uyarıları ve geçerli örnek/gün sayılarını raporla; yanlış uyarı tanımını ve gün paydasını netleştir.
 - [ ] Baseline, Random Forest ve XGBoost için aynı hedef, veri bölmesi ve eşik seçme politikasını kullan; modelin kendi eşiğini doğrulamada seçebilmesine ilişkin politikayı kaydet.
 - [ ] Eğitim/doğrulama farkını, aşırı öğrenmeyi ve sınıf dengesizliğini incele; test verisinden ayar seçilmediğini doğrula.
 - [ ] Gerçek veride karşılaştırma tablosunu, başarısız koşulları ve negatif sonuçları kaydet; yaş grubu kırılımlarını veri elverdiği ölçüde raporlamaya dahil et.
 
-**Bağımlılıklar:** Aşama 2–3 modelleri; İsmail'in doğrulanmış gerçek veri tablosu; Hamza'nın bölme, sızıntı kontrolü ve metrik çıktıları. Değerlendirmenin ana sorumlusu Hamza'dır; Kaan model girdileri/çıktıları ve yorumlamayla destek verir.
+**Bağımlılıklar:** Aşama 2–3 modelleri; doğrulanmış gerçek veri tablosu, model girdi/çıktı sözleşmesi, bölmeler, sızıntı kontrolleri ve metrik çıktıları.
 
-**İlgili dosyalar:** `src/models/`, Hamza'nın `src/evaluation/` çıktıları, ilgili `tests/`, karşılaştırmalar için `reports/`; yerel bölmeler `data/processed/` altında tutulabilir.
+**İlgili dosyalar:** `src/models/`, değerlendirme çıktıları, ilgili `tests/`, karşılaştırmalar için `reports/`; yerel bölmeler `data/processed/` altında tutulabilir.
 
 **Tamamlanma kriterleri:** Dört yöntem gerçek veride aynı protokolle karşılaştırılmış; sızıntı kontrolleri geçmiş; kullanıcı bazlı ve toplu metrikler ile karıştırma matrisi kayıtlı olmalı. Hesaplanamayan koşullar gerekçeli olmalı. Yalnızca sentetik metrik hesabı aşamayı tamamlamaz.
 
-**Doğrulama/test yöntemi:** Hamza'nın bölme/sızıntı testleri ve elle kontrol edilebilir küçük tahminler üzerindeki metrik kontrolleri; ardından kayıtlı gerçek veri karşılaştırması. PR-AUC hesaplama yöntemi ve tek sınıflı test durumunun nasıl raporlanacağı açıkça belirtilir.
+**Doğrulama/test yöntemi:** Katılımcı ayrımı ve sızıntı testleri ve elle kontrol edilebilir küçük tahminler üzerindeki metrik kontrolleri; ardından kayıtlı gerçek veri karşılaştırması. PR-AUC hesaplama yöntemi ve tek sınıflı test durumunun nasıl raporlanacağı açıkça belirtilir.
 
 ## Aşama 5 — Kişiselleştirme deneyleri
 
@@ -282,7 +288,7 @@ Tamamlanma model tarafındaki ortak API, örnek ağırlığı, test ve gerçek g
 
 **Amaç:** Çok kullanıcılı bilginin cold-start koşullarında kişisel veriye katkısını ölçmek.
 
-**Yapılacak işler**
+**Özgün kontrol listesi**
 
 - [x] Genel modeli her katta ayrılmış 176 genel eğitim katılımcısının uygun kayıtlarıyla eğit.
 - [x] Personal-only modeli yalnızca değerlendirme katılımcısının erişilebilir geçmiş kayıtlarıyla eğit.
@@ -295,9 +301,9 @@ Tamamlanma model tarafındaki ortak API, örnek ağırlığı, test ve gerçek g
 
 Tam koşu 32 dk 49 sn sürdü. 124 kişilik ortak kohortta Weighted'ın 14 günlük AP farkının %95 güven aralığı sıfırı kapsadı ve istatistiksel üstünlük gösterilemedi. Yedi günlük ikincil bulgu keşif niteliğindedir. Personal-only, geçmiş arttıkça iyileşti ve dört sürede de kişi ortalaması AP'de General'in gerisinde kaldı. Kayıtlı tahminlerden metrikler bağımsız hesaplandı, 2.402 modelin kaydetme/yükleme eşliği ve 67 önceki dosyanın bütünlüğü doğrulandı. Python paketinde 123 test geçti. Pilot geri bildirimi ayrı sonuç olarak tutulur. [Tam deney ve doğrulama](personalization_protocol.md#9-tam-v1-deneyinin-doğrulanmış-sonuçları)
 
-**Bağımlılıklar:** Aşama 4 protokolü ve gerçek veri; yeterli kayıt günü olan katılımcılar; Hamza'nın geçmiş/test ayrımları; Aşama 3 örnek ağırlığı desteği. Geri bildirim doğrulaması, ayrıca yetişkin pilotunun izinli çıktısına bağlıdır.
+**Bağımlılıklar:** Aşama 4 protokolü ve gerçek veri; yeterli kayıt günü olan katılımcılar; kişisel geçmiş ve test ayrımları; Aşama 3 örnek ağırlığı desteği. Geri bildirim doğrulaması, ayrıca yetişkin pilotunun izinli çıktısına bağlıdır.
 
-**İlgili dosyalar:** `src/models/`, model testleri, Hamza'nın `src/evaluation/` çıktıları, yerel `data/processed/` ve `models/`, sonuçlar için `reports/`.
+**İlgili dosyalar:** `src/models/`, model testleri, değerlendirme çıktıları, yerel `data/processed/` ve `models/`, sonuçlar için `reports/`.
 
 **Tamamlanma kriterleri:** 1/3/7/14 gün koşullarında üç yaklaşım gerçek veride değerlendirilmiş; ağırlık seçimi, uygun katılımcı/etiket sayıları ve katkı analizleri kayıtlı olmalı. Veri yetersizliğinin olduğu koşullar açık raporlanmalı; “tamamlandı” başarılı kişiselleştirme anlamına gelmez.
 
@@ -305,20 +311,20 @@ Tam koşu 32 dk 49 sn sürdü. 124 kişilik ortak kohortta Weighted'ın 14 günl
 
 ## Aşama 6 — Açıklanabilirlik ve model seçimi
 
-**Durum:** `Not Started`
+**Plan kaydı:** SHAP çalışması başlatılmamıştı.
 
 **Amaç:** Tahminlere katkı veren özellikleri incelemek ve performans, yanlış uyarı yükü ve mobil uygulanabilirlik açısından model seçimini gerekçelendirmek.
 
-**Yapılacak işler**
+**Özgün kontrol listesi**
 
 - [ ] Random Forest/XGBoost için uygun SHAP TreeExplainer analizini kur; kullanılan örneklem ve açıklama ayarlarını kaydet.
 - [ ] Özellik katkılarını toplu ve gerekli kullanıcı örnekleri düzeyinde incele; ilişkili özellikler ve kişisel geçmiş yetersizliği gibi yorum sınırlarını belirt.
-- [ ] Karar eşiğini doğrulama verisinde değerlendir; precision/recall ve günlük yanlış uyarı dengesini Hamza'yla yorumla. Eşik için test verisinde ayar seçme.
+- [ ] Karar eşiğini doğrulama verisinde değerlendir; precision/recall ve günlük yanlış uyarı dengesini yorumla. Eşik için test verisinde ayar seçme.
 - [ ] Tahmin kararı ile uygulamanın hatırlatma sınırı/sessiz saat politikasını ayır; model yanlış uyarıları ve gösterilen bildirimleri birbirine karıştırma.
 - [ ] Baseline'ları da içeren sonuçlara göre seçimi veya ML üstünlük sağlamadıysa plandaki alternatif yaklaşımı gerekçelendir; SHAP'ı nedensellik veya zarar kanıtı gibi sunma.
-- [ ] Yiğit'in mobil format/boyut/gecikme bulgularını seçim için mevcutsa değerlendir; yoksa seçimi mobil uygunluk açısından koşullu olarak kaydet.
+- [ ] Mobil format, boyut ve gecikme bulgularını seçim için mevcutsa değerlendir; yoksa seçimi mobil uygunluk açısından koşullu olarak kaydet.
 
-**Bağımlılıklar:** Aşama 4–5 gerçek veri sonuçları; doğrulama/test ayrımı; SHAP ortam uyumluluğu; mobil uygulanabilirlik için Yiğit ve Murat'ın teknik bulguları.
+**Bağımlılıklar:** Aşama 4–5 gerçek veri sonuçları; doğrulama/test ayrımı; SHAP ortam uyumluluğu; mobil uygulanabilirlik için cihazda uyumluluk ve performans ölçümleri.
 
 **İlgili dosyalar:** `src/models/`, ilgili `tests/`, yerel `models/`; açıklamalar, eşik analizi ve seçim gerekçesi için `reports/`, keşif gerekiyorsa `notebooks/`.
 
@@ -328,37 +334,37 @@ Tam koşu 32 dk 49 sn sürdü. 124 kişilik ortak kohortta Weighted'ın 14 günl
 
 ## Aşama 7 — Model teslimi ve entegrasyon desteği
 
-**Durum:** `In Progress`
+**Plan kaydı:** Aşama içi kontrol listesi.
 
 Fold_1 XGBoost [teslim paketi](mobile_model_export.md) masaüstünde ve Pixel 8 API 37 ARM64 emülatöründe doğrulandı. Karar eşiği kayıtlı model ve doğrulama artefaktından alındı (`score >= 0.25`). T20 ve Room akışı sentetik girdilerle geçti. Fiziksel cihaz doğrulaması ile kaynak ve Android saat kurallarının olay düzeyindeki farkı açık.
 
-**Amaç:** Seçilen modeli, beklediği girdiler ve çıktı anlamıyla birlikte Yiğit'e doğrulanabilir biçimde teslim etmek.
+**Amaç:** Seçilen modeli, beklediği girdiler ve çıktı anlamıyla birlikte doğrulanabilir bir mobil paket olarak hazırlamak.
 
-**Yapılacak işler**
+**Özgün kontrol listesi**
 
 - [x] Seçilen modeli ve gerekli ön işlemeyi kaydet; sürüm, eğitim verisi/etiket/bölme bilgilerini ilişkilendir.
 - [x] Özellik adları ve sırası, veri tipleri, birimleri ve eksik/geçersiz girdi davranışını belgele.
 - [x] Tahmin olasılığı/skoru, karar etiketi, karar eşiği ve model sürümü çıktısını tanımla; tahmin olasılığını doğrulanmış bir klinik risk gibi sunma.
 - [x] Kaydedilen model yeniden yüklendiğinde aynı örneklerde tutarlı tahmin ürettiğini doğrula.
-- [ ] Yiğit ile entegrasyon formatını ve örnek girdilerin beklenen çıktılarını doğrula; sentetik ortak örnekleri gerçek kullanıcı kayıtlarından ayrı tut.
-- [ ] Murat ve Yiğit'in Python/Android özellik eşliği ve mobil çalıştırma testlerine model tarafında destek ver.
+- [ ] Entegrasyon formatını ve örnek girdilerin beklenen çıktılarını doğrula; sentetik ortak örnekleri gerçek kullanıcı kayıtlarından ayrı tut.
+- [ ] Python–Android özellik eşliğini ve mobil çalıştırma sonuçlarını model sözleşmesine göre kontrol et.
 - [x] ONNX Runtime uyumluluğunu ve mobil CPU skor eşliğini doğrula. Pixel 8 API 37 ARM64 üzerinde T20 geçti. Fiziksel cihaz ölçümü açık.
 
-**Bağımlılıklar:** Aşama 6 model seçimi ve gerekiyorsa koşulları; Aşama 1 sözleşmesi; Yiğit'in entegrasyon çalışması; Murat'ın Android özellik çıkarımı ve test cihazları. Model teslimi Kaan'ın, uygulamaya bağlama/sistem testi Yiğit'in, Android geliştirme Murat'ın alanıdır.
+**Bağımlılıklar:** Aşama 6 model seçimi ve gerekiyorsa koşulları; Aşama 1 sözleşmesi; mobil entegrasyon, Android özellik çıkarımı ve test cihazları.
 
 **İlgili dosyalar:** [Dışa aktarım kodu](../src/models/mobile_export.py), [model testi](../tests/test_mobile_export.py), [teslim notu](mobile_model_export.md) ve Git dışında tutulan `models/mobile/dataset_v1-xgboost-fold-1-v1/`. `src/integration/` ve `android/` ekip bağımlılıklarıdır.
 
-**Tamamlanma kriterleri:** Yeniden yüklenebilen model, girdi/çıktı belgesi ve sürüm bilgisi mevcut; Yiğit ile format doğrulanmış; model teslim ve mobil test sonuçları veya açık sınırlılıkları kaydedilmiş olmalı. Cihazda denenmemiş çıktı mobilde çalışıyor diye sunulmaz.
+**Tamamlanma kriterleri:** Yeniden yüklenebilen model, girdi/çıktı belgesi ve sürüm bilgisi mevcut; entegrasyon formatı doğrulanmış; model teslim ve mobil test sonuçları veya açık sınırlılıkları kaydedilmiş olmalı. Cihazda denenmemiş çıktı mobilde çalışıyor diye sunulmaz.
 
 **Doğrulama/test yöntemi:** Kaydetme/yükleme tahmin eşliği, sıra/tip/eksiklik kontrolleri ve ortak örneklerde entegrasyon karşılaştırması. Yapılabildiğinde cihazda uyumluluk, boyut, gecikme ve ekip ölçümleriyle bellek/pil bulguları kaydedilir.
 
 ## Aşama 8 — Model dokümantasyonu ve raporlama
 
-**Durum:** `In Progress`
+**Plan kaydı:** Aşama içi kontrol listesi.
 
 **Amaç:** Model Exploration ve final rapor/sunumunun model bölümünü yeniden izlenebilir deney kanıtlarıyla hazırlamak. Raporlama önceki aşamalarla paralel yürütülür; bütün deneylerin bitmesini beklemez.
 
-**Yapılacak işler**
+**Özgün kontrol listesi**
 
 - [x] Genel modellerin veri hazırlama, eğitim ve değerlendirme sonuçlarını [Model Exploration raporunda](data_preparation_model_exploration.pdf) sun.
 - [x] V1 genel model iyileştirmesini, doğrulamada ayar seçimini ve test sonuçlarını [Model Refinement and Test Submission raporunda](model_refinement_test_submission.pdf) sun. Kişiselleştirme ve Android dağıtımı gelecek çalışma olarak ayrıldı.
@@ -366,7 +372,7 @@ Fold_1 XGBoost [teslim paketi](mobile_model_export.md) masaüstünde ve Pixel 8 
 - [ ] Aynı koşullu model karşılaştırma tablolarını, PR/confusion matrix gibi gerekli görselleri ve kişiselleştirme eğrilerini gerçek çıktılardan üret.
 - [ ] SHAP bulgularını, eşik ve model seçimi gerekçesini, başarısız koşulları ve negatif sonuçları belgeye aktar.
 - [ ] Tarihsel veri aktarımı, proxy geçerliliği, seyrek geri bildirim ve kısa pilot sınırlılıklarını; kapsamı büyütmeden sonraki çalışmaları açıkla.
-- [ ] Final raporu ve sunumun model geliştirme bölümünü hazırla; Hamza'nın değerlendirme ve Yiğit'in teslim sonuçlarıyla tutarlılığı kontrol et.
+- [ ] Final raporu ve sunumun model geliştirme bölümünü hazırla; değerlendirme ve model teslim sonuçlarıyla tutarlılığı kontrol et.
 
 **Bağımlılıklar:** İlgili önceki aşamaların doğrulanmış çıktıları; Model Exploration'a özgü ek gereksinimler için kullanıcının sağlayacağı yönerge; final belgelerinin birleştirilmesi için ekip koordinasyonu. Yönerge yokluğu deney kayıtlarını tutmaya engel değildir.
 
@@ -386,7 +392,7 @@ Fold_1 XGBoost [teslim paketi](mobile_model_export.md) masaüstünde ve Pixel 8 
 | 30 Ekim 2026 | İlk araştırma: alfabetik ilk 12 kullanıcı, 4 özellik, UTC pencereleri, 3 katlı GroupKFold. Proxy eşikleri yalnızca eğitim kullanıcılarının 90. yüzdeliklerinden öğrenildi. Kalite varsayımları: >30 dk boşluk, belirsiz/kesik ve >120 dk oturum dışlamaları. | [İlk deney](../reports/model_exploration/results.json): F1 kural 0,488, LR 0,319, RF 0,489. Bu alt kümenin temsil gücü varsayılmadı. |
 | 31 Ekim 2026 | Aynı araştırma 342 kullanıcıya genişletildi. 642 yıl-anomalili olay dışlandı; 444.012 aday pencereden 334.165 geçerli pencere ve 319.614 ardışık çift üretildi. Tüm kullanıcılar en az bir çiftle dahil edildi. | [Tam veri deneyi](../reports/model_exploration_all_342/results.json): F1/AP kural 0,525/0,383, LR 0,425/0,529, RF 0,536/0,547. Dört kullanıcıda yalnızca negatif hedef vardı; tanımsız kullanıcı metrikleri null tutuldu. |
 | 1 Kasım 2026 | LR/RF karar eşikleri ayrı doğrulama kullanıcılarında 0,05–0,95 gridinden F1 ile seçildi. Üç dış kullanıcı katı ve iç %20 kullanıcı holdout'u; proxy eşikleri iç eğitimden öğrenildi. Seçim sonrası refit yok. | [Eşik deneyi](../reports/model_exploration_thresholds/results.json): LR F1 0,422→0,537 ve FP/gün 1,332→6,193; RF F1 0,532→0,544 ve FP/gün 7,458→5,202. AP/ROC-AUC aynı modelin yalnızca karar eşiğini değiştirmekle değişmedi. |
-| 11 Kasım 2026 | İsmail Hakkı Sarıoğlan'ın v1 paketi ve üretim betiği doğrulandı. `src/data/mpu_pipeline.py` gönderilen kodla aynı SHA256'ya sahip. Uygunluk: ekran olayları, ≥7 geçerli-pencere eşdeğer günü, ≥7 aktif ekran günü ve günlük ortalama ≥1 oturum başlangıcı. | 342 kullanıcı / 443.781 pencere; 372.349 geçerli, 366.362 hedefli. Uygun 330 kullanıcıda 362.255 çift ve 41.968 pozitif. 12 kullanıcı / 4.107 hedefli satır dışarıda. Tüm hedef kaydırmaları doğrulandı; örnek doğrulamada 5 kullanıcının 6.464 satırı eşleşti, 70 kesme testinde özellik farkı yok. |
+| 11 Kasım 2026 | Özgün V1 paketi ve üretim betiği doğrulandı. `src/data/mpu_pipeline.py` gönderilen kodla aynı SHA256'ya sahip. Uygunluk: ekran olayları, ≥7 geçerli-pencere eşdeğer günü, ≥7 aktif ekran günü ve günlük ortalama ≥1 oturum başlangıcı. | 342 kullanıcı / 443.781 pencere; 372.349 geçerli, 366.362 hedefli. Uygun 330 kullanıcıda 362.255 çift ve 41.968 pozitif. 12 kullanıcı / 4.107 hedefli satır dışarıda. Tüm hedef kaydırmaları doğrulandı; örnek doğrulamada 5 kullanıcının 6.464 satırı eşleşti, 70 kesme testinde özellik farkı yok. |
 | 11 Kasım 2026 | RF/XGBoost ortak model API'si ve örnek ağırlığı desteği geliştirildi. Yedi v1 özelliği tüm modellerde aynı: screen_s, sessions_started, longest_run_s, app_switches, prev_session_s, hour, dow. Bildirim, kimlik, etiket, retrospektif temiz süre ve kişisel geçmiş alanları girdiye alınmadı. | `src/models/tree_models.py`, `dataset_v1.py`, `refinement_exploration.py`. Python 3.11.15 ve XGBoost 3.2.0; tüm ortam/ayarlar deney JSON'unda. Otomatik özellik seçimi veya ablation yapılmadı. |
 | 11 Kasım 2026 | V1 deneyi: 3 dış kullanıcı katı; her katta 176 eğitim / 44 doğrulama / 110 test kullanıcısı. LR 2, RF 2, XGBoost 3 aday; toplam 21 fit. Konfigürasyon ve eşik yalnızca doğrulama F1'iyle seçildi; refit/early stopping yok. | [V1 sonuçları](../reports/model_refinement_dataset_v1/results.json): ortalama test F1/AP kural 0,450/0,278, LR 0,504/0,488, RF 0,524/0,541, XGBoost 0,527/0,542. FP/yerel gün sırasıyla 1,740/2,595/2,386/2,350. XGBoost'un küçük avantajı kesin üstünlük sayılmaz. |
 | 11 Kasım 2026 | V1 seçimi: LR C=1 ve eşik 0,25; RF depth=12/leaf=10, eşikler 0,70/0,65/0,75; XGBoost depth/tree 5/150, 3/300, 5/150 ve eşikler 0,25/0,25/0,30. RF sınıf ağırlığı yalnızca eğitimde; XGBoost scale_pos_weight=1. | Aynı v1 deneyinde ilk/seçili F1: LR 0,438→0,504, RF 0,456→0,524, XGBoost 0,453→0,527. Ayar ve eşik etkisi birlikte değerlendirilir; eski veri deneyiyle doğrudan iyileşme karşılaştırması yapılmaz. |
