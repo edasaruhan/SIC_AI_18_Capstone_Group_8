@@ -95,6 +95,15 @@ def schedule_for(exp, role, policies=None):
 
 
 def check_history(person, cutoff, days):
+    if "w_start_ms" in person:
+        data.require(person.information_cutoff_s.eq(cutoff).all()
+                     and person.w_start_ms.ge(person.band_start_ms).all()
+                     and person.w_start_ms.gt(person.state_ready_ms).all()
+                     and person.target_end_ms.le(person.band_finish_ms).all()
+                     and person.evidence_any_ms.lt(person.band_finish_ms).all()
+                     and set(person.band) == {f"history_{days}"} and not person.duplicated(data.KEYS).any(),
+                     "An unavailable or duplicate causal personal row reached fit")
+        return
     data.require(person.band_start_s.eq(cutoff - days * data.DAY).all()
                  and person.information_cutoff_s.eq(cutoff).all()
                  and person.w_start_s.ge(cutoff - days * data.DAY).all()
@@ -122,6 +131,7 @@ def run_one(job, *, exp, pool, pool_hash, people, role, work, models, fingerprin
     existed = checkpoint.exists()
     record, scores = jobs.run_fit(job, pool, person, membership, weeks, exp.settings[job.fold],
                                    work, models, fingerprint, role=role,
+                                   allow_missing_members=exp.sources.get("causal_band_subset", False),
                                    provenance={"role": role,
                                                "general_rows_sha256": pool_hash if job.arm != "personal" else None,
                                                "personal_rows_sha256": person_hash})

@@ -54,9 +54,11 @@ def fit_schedule(fold, participants, ratios):
                     yield Fit(fold, "weighted", uid, days, ratio)
 
 
-def fit_inputs(job, pool, person, membership, role):
+def fit_inputs(job, pool, person, membership, role, *, allow_missing_members=False):
     """Enforce both participant provenance and sample-weight index identity."""
-    data.require(set(pool.uuid) == set(membership["training"])
+    owners, eligible = set(pool.uuid), set(membership["training"])
+    unchanged = owners <= eligible if allow_missing_members else owners == eligible
+    data.require(bool(owners) and unchanged
                  and not pool.duplicated(data.KEYS).any(), "General pool is not the frozen training cohort")
     if job.arm == "general":
         data.require(job.uid is None and person is None, "General may only use the general pool")
@@ -77,6 +79,11 @@ def fit_inputs(job, pool, person, membership, role):
     weights = pd.Series(np.r_[np.full(len(pool), general_weight),
                               np.full(len(person), ratio * len(pool) * general_weight / len(person))],
                         index=train.index)
+    data.require(weights.index.equals(train.index) and train.iloc[:len(pool)].equals(pool.reset_index(drop=True))
+                 and train.iloc[len(pool):].reset_index(drop=True).equals(person.reset_index(drop=True)),
+                 "Weighted row order differs")
+    np.testing.assert_allclose([weights.sum(), weights.iloc[len(pool):].sum() / weights.iloc[:len(pool)].sum()],
+                               [len(pool), ratio], rtol=1e-12, atol=0)
     return train, weights
 
 
@@ -121,9 +128,13 @@ def cohort_report(exp):
 def score_week(model, fold, uid, week, days, arm, ratio=None):
     data.require(not week.empty and set(week.uuid) == {uid}, "Score the intended participant's week only")
     scores = model.predict_scores(week[data.FEATURES]).astype(float)
-    return pd.DataFrame({"fold": fold, "uuid": uid, "days": days, "arm": arm, "ratio": ratio,
+    frame = pd.DataFrame({"fold": fold, "uuid": uid, "days": days, "arm": arm, "ratio": ratio,
                          "w_start_s": week.w_start_s.to_numpy(), "y": week[data.TARGET].astype(int).to_numpy(),
                          "score": scores})
+    if "w_start_ms" in week:
+        for key in ("w_start_ms", "target_start_ms", "target_end_ms", "prediction_local_day"):
+            frame[key] = week[key].to_numpy()
+    return frame
 
 
 def comparison_reports(exp, predictions):
@@ -211,7 +222,7 @@ def write_split_audit(exp, work):
 
 
 def run_fit(job, pool, person, membership, weeks, settings, work, models, fingerprint,
-            *, role="validation", provenance=None):
+            *, role="validation", provenance=None, allow_missing_members=False):
     data.require(role in ("validation", "test") and set(weeks) <= set(membership.get(role, weeks)),
                  "Scoring participants are outside the declared role")
     record_path = work / "records" / f"{job.key}.json"
@@ -225,10 +236,15 @@ def run_fit(job, pool, person, membership, weeks, settings, work, models, finger
                      and sha256_file(score_path) == record["scores_sha256"], "Checkpoint integrity check failed")
         return record, pd.read_csv(score_path, converters={"score": float})
     started = perf_counter()
-    train, weights = fit_inputs(job, pool, person, membership, role)
+    train, weights = fit_inputs(job, pool, person, membership, role, allow_missing_members=allow_missing_members)
     prepared = perf_counter()
     model = XGBoostModel(features=V1_FEATURES, **settings)
     model.fit(train[data.FEATURES], train[data.TARGET].astype(int), sample_weight=weights)
+    if allow_missing_members:
+        imputer = model.pipeline_.named_steps["imputer"]
+        frame = train[data.FEATURES]
+        np.testing.assert_allclose(imputer.statistics_, frame.median().fillna(0), atol=0, rtol=0)
+        np.testing.assert_array_equal(imputer.indicator_.features_, np.flatnonzero(frame.isna().any()))
     fitted = perf_counter()
     score_parts = []
     for uid, p in weeks.items():

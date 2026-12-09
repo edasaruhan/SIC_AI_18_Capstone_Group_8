@@ -19,7 +19,8 @@ def metrics(frame):
     require(np.isin(y, (0, 1)).all() and np.isin(decisions, (0, 1)).all()
             and np.isfinite(scores).all(), "Invalid score or binary outcome")
     tn, fp, fn, tp = map(int, np.bincount(2 * y + decisions, minlength=4))
-    days = len(set(zip(frame.uuid, (frame.w_start_s + WIN_S) // DAY)))
+    dates = frame.prediction_local_day if "prediction_local_day" in frame else (frame.w_start_s + WIN_S) // DAY
+    days = len(set(zip(frame.uuid, dates)))
     return {
         "rows": len(frame), "participant_days": days, "positive_rows": tp + fn,
         "tn": tn, "fp": fp, "fn": fn, "tp": tp, "ap": independent_ap(y, scores),
@@ -93,6 +94,9 @@ def validate_prediction_keys(predictions, expected):
         require(np.array_equal(group.w_start_s.to_numpy(), target.w_start_s.to_numpy())
                 and np.array_equal(group.y.to_numpy(), target.y_next_any.to_numpy()),
                 "A model does not cover the immutable participant test week")
+        if "w_start_ms" in target:
+            for key in ("w_start_ms", "target_start_ms", "target_end_ms", "prediction_local_day"):
+                require(np.array_equal(group[key].to_numpy(), target[key].to_numpy()), "Physical test week differs")
 
 
 def summarize_predictions(predictions):

@@ -6,11 +6,54 @@
 
 | Alan | Güncel kayıt |
 | --- | --- |
-| Current Stage | Özgün V1 kişiselleştirme deneyinin tam koşusu ve doğrulaması tamamlandı. |
-| Current Task | Ortak kohort ve tamamlayıcı analizlerin makale yorumunu değerlendir. [Sonuçlar ve protokol](personalization_protocol.md#9-tam-v1-deneyinin-doğrulanmış-sonuçları) |
-| Last Completed Task | 2.402 fit ve 584.671 dış tahmin satırı doğrulandı. 124 kişide birincil 14 günlük eşlenik AP farkı +0,002981, %95 GA [−0,000156, +0,007022]. |
-| Next Action | Birincil ve tamamlayıcı bulguları, kişi düzeyi etkileri ve gözlem sınırlılıklarını makale değerlendirmesine al. |
-| Current Blockers | Gözlem boşlukları, tam kayıtla seçilmiş V1 kohortu ve tarihsel arşivin takvim sırası yorum sınırlarıdır. Kullanıcı geri bildirimiyle doğrulama ayrı çalışmadır. |
+| Current Stage | Araştırma eğitimleri tamamlandı. Nihai sonuçlar ve yerel tahmin teslimi doğrulandı. |
+| Current Task | Araştırma geliştirme kapandı. Nihai yöntem belgeleri, toplu raporlar ve yerel yeniden üretim kaynakları sürüm envanterinde kayıtlı. |
+| Last Completed Task | 2.395 tamamlanmış fit, üç ana CSV'de 1.286.921 dış test kaydı ve 36 tamamlayıcı katılımcı bootstrap aralığı doğrulandı. |
+| Next Action | Satır düzeyi dış paylaşım yetkisini ve tarihsel PDF örneklerinin görünürlüğünü yetkili kapsamda değerlendir. |
+| Current Blockers | Yerel teknik teslim için engel yok. Katılımcı düzeyinde dış paylaşım yetkisi ayrı değerlendirilir. |
+
+## Makale — Birleşik sonuçlar ve nihai yerel teslim
+
+Ana ve operasyonel deneyler için doğal kapsam, fiziksel kesişim ve aynı yeni vekil etiket karşılaştırmaları ayrı kaydedildi. Üç dış kat ortalaması korunarak 12 eşlenik genel karşılaştırmanın F1, AP ve FP/katılımcı-gün aralıkları katılımcı bootstrap ile hesaplandı. 14 günlük birincil kişiselleştirme AP farkı +0,0026005312, %95 aralık [−0,0010725681, +0,0071040666]. [Merkezi araştırma raporu](mpu_final_results.md) · [Bootstrap protokolü](mpu_final_bootstrap_protocol.md)
+
+Yerel `data/processed/paper_experiments/prediction_delivery_final_v1/` paketinin üç ana CSV'si, eşleme ve payda tabloları, eşikler ve SHA-256 doğrulaması hazır. Önceki 330 katılımcı takma kimliği korundu. 15.245 tarihsel ve nihai kaynak dosyasının işlem öncesi ve sonrası karması eşleşti. Eğitim artefaktları korunuyor. Bağımsız nihai denetim **Küçük düzeltmelerle teslime hazır** hükmünü verdi. Araştırma ve eğitim aşaması kapandı. Zorunlu yeniden eğitim bulunmuyor. [Denetim](paper_experiments_final_audit.md) · [Teslim sözleşmesi](mpu_final_delivery_readme.md) · [Yeniden üretim kaydı](mpu_final_reproduction.md)
+
+## Makale — Nihai nedensel kişiselleştirme v1
+
+Donmuş 330 kat üyesinden 162 kişi, 48.998 pencere ve 1.134 kişi-günle zaman açısından uygun. Dört N ve üç kolda ortak test 122 kişi, 37.132 pencere ve 854 kişi-gün. Genel eğitim arşivleri donmuş eğitim üyelerinin alt kümelerinden geliyor. 557.307 bant üyeliği ham olay zamanından yeniden oynatıldı. 1.131 iç fit ve 1.246 dış kişiselleştirme fiti tamamlandı. Üç General modeli iç aşamada eğitildi ve dış aşamada yeniden kullanıldı. Weighted oranları kat sırasıyla 0,05 / 0,01 / 0,01.
+
+Birincil 14 günlük Weighted − General kişi-ortalama AP farkı +0,002600531. %95 eşlenik katmanlı bootstrap aralığı [−0,001072568, +0,007104067], tanımlı 122 çift. Aralık sıfırı içeriyor. Personal-only'nin AP ve F1'i geçmişle arttı ve dört N'de de General değerlerinin altında kaldı. Ortak A kapsamındaki Personal-only FP/gün 28,89'dan 14,96'ya düştü, General 3,73. Weighted 14 günlük FP/gün farkı +0,282. Bunlar pencere ölçümleridir.
+
+Tarihsel ve yeni üç kollu ortak kapsamlar 121 kişide ve 36.901 fiziksel test penceresinde kesişti. Zaman-uygun listelerin kesişimi 161 kişi ve 48.767 fiziksel pencereydi. 8.084 korunan dosyanın karması bu deney aşamasında eşleşti. Nihai yerel tahmin teslimi yukarıda kayıtlı. [Protokol ve yöntem farkları](mpu_causal_v1_personalization.md) · [Tam sonuçlar](../reports/paper_experiments/mpu_causal_v1_personalization_v1/results.json)
+
+## Makale — Operasyonel hedef duyarlılığı v1
+
+Nihai veride 330 kişi ve 361.950 fiziksel çift kullanıldı. Ana 356.918 çiftin iki hedefi ve yedi girdisi birebir eşleşti. Eklenen 5.032 çiftte 4.607 iki hedefte, 228 yalnız temel hedefte ve 197 yalnız Category_v2'de belirsiz. Ağaç konfigürasyonları ana kayıttaki 5/150 ile sınırlı. Temel eşikler 0,25 / 0,25 / 0,30, Category_v2 eşikleri 0,25 / 0,30 / 0,25.
+
+Üç kat ortalaması F1/AP/FP-gün, temel sabit kural için 0,4519 / 0,2811 / 1,6958 ve XGBoost için 0,5321 / 0,5492 / 2,3050. Category_v2 sabit kural için 0,4277 / 0,2389 / 2,0901 ve XGBoost için 0,5130 / 0,4942 / 1,6834. Ana bulguların yönü korundu. Ortak pencerelerde XGBoost F1 ve AP farkları küçük, FP/gün her iki hedefte arttı. Sabit ana modellerle genişletilmiş değerlendirmede de FP/gün arttı. Kişiselleştirme ve nihai yerel teslim sonraki aşamalarda tamamlandı. [Protokol](mpu_causal_v1_operational_sensitivity.md) · [Tam sonuçlar](../reports/paper_experiments/mpu_causal_v1_operational_v1/results.json)
+
+## Makale — Ana Rule-based ve XGBoost deneyleri v1
+
+Nihai ortak kapsam 330 kişi ve 356.918 çifttir. Üç katın her birinde 176 eğitim, 44 iç doğrulama ve 110 dış test üyesi kullanıldı. Temel hedefte üç aday yalnız iç doğrulama F1 ile seçildi. Üç katta da derinlik 5 ve 150 ağaç seçildi. Temel eşikler 0,25 / 0,25 / 0,30, Category_v2 eşikleri 0,30 / 0,30 / 0,25. Alternatif hedef aynı kat ayarlarıyla üç ayrı fit kullandı.
+
+Üç dış kat ortalamasında temel sabit kural F1/AP/FP-gün 0,4505 / 0,2786 / 1,6477 ve XGBoost 0,5304 / 0,5503 / 2,1958. Category_v2 sabit kural 0,4253 / 0,2360 / 2,0346 ve XGBoost 0,5125 / 0,4940 / 1,4719. 8.028 korunan dosyanın karması eşleşti. Kat, negatif/pozitif ve fiziksel pencere karşılaştırmaları sonuç dizininde. Kural bazlı hedef duyarlılığı, kişiselleştirme ve nihai yerel tahmin teslimi sonraki aşamalarda tamamlandı. [Protokol](mpu_causal_v1_main_experiment.md) · [Tam sonuçlar](../reports/paper_experiments/mpu_causal_v1_main_v1/results.json)
+
+## Makale — Nihai nedensel veri hazırlama v1
+
+`mpu_causal_v1_final` yalnız eksik App paketlerini atlayan ana sayacı kullanır. İlk oturum sınırlı sayaç ve ilk nedensel paket tarihsel olarak korunur. Nihai kişiselleştirme takvimi, aynı fark yeniden doğrulanırken son doğrulanmış farkı taşır. Saat kalibrasyonu, oturumlar ve hedeflerin belirsizlik kontrolü ilk nedensel sürümle eşleşti.
+
+Ana ortak deneyde 330 kişi ve 356.918 hedef çifti, kural bazlı duyarlılıkta 330 kişi ve 361.950 çift var. Kişiselleştirmede 162 zaman-uygun kişi ve 48.998 test penceresi var. Dört geçmiş süresinde ve üç kolda ortak kapsam 122 kişi ve 37.132 pencere. Donmuş üyelik, fiziksel anahtarlar ve boş Category_v2 sözlüğü eşliği doğrulandı. 143 test geçti, ONNX gerektiren iki mevcut mobil test atlandı. İlk paket, özgün deneyler ve ham veri korunuyor. Araştırma eğitimi ve performans kıyası henüz yapılmadı. [Karar kaydı ve sonuçlar](mpu_causal_v1.md)
+
+## Makale — Bağımsız bilimsel ve teknik denetim
+
+Kayıtlı dış test tahminlerinden V1 için F1 0,526881, AP 0,541978 ve FP/katılımcı-gün 2,350094 doğrulandı. Category_v2 için aynı ölçütler sırasıyla 0,509756, 0,482537 ve 1,562409. Kişiselleştirmede 124 kişilik ortak kohortta 14 günlük Weighted − General AP farkı +0,002981 olarak yeniden hesaplandı. Kayıtlı %95 güven aralığı [−0,000156, +0,007022] sıfırı kapsıyor. Aralığın uçları tarihsel kayıttan aktarıldı.
+
+- **Zamansal bağımlılık.** V1 ve Category_v2’nin ortak girdilerinde 12 kişiye ait 19 satır, kayıt sonunda oturumun açık kalmasından etkileniyor. Kişiselleştirmede kullanılan satırlarda bu uyuşmazlık görülmedi.
+- **Ölçüm.** Eksik App değerleri `app_switches` sayacında 9.123 uygun pencereyi etkiliyor. Kaynak yerel saatinin sabit kayması, ayrı ham saat alanıyla uyuşmayabiliyor. Gece etiketi, gün kesimleri ve FP/gün bu saat varsayımıyla yorumlanmalı.
+- **Gizlilik ve yetki.** Eski veri hazırlama PDF’sinde kaynak katılımcı kodlarıyla eşlenmiş örnek pencereler var. Üretici betiğin komut satırı yardımında da özgün katılımcı kodları örnek verilmiş. Satır düzeyi tahminlerin paylaşım izni henüz doğrulanmadı.
+- **Yeniden üretilebilirlik.** Teslim üreticisi sürümlenmemiş. Category_v2’nin tam eğitim kodu sürümü ayrı arşiv kaydı gerektiriyor. Bağımlılık listesi tam kilit içermiyor ve teslimdeki takma kimliklerle tarihsel bootstrap çekimi aynı tohumla birebir eşlenemiyor.
+
+Önem seviyeleri, önerilen işlemler ve yeniden eğitim koşulları [tam denetim raporunun aksiyon tablosunda](paper_experiments_audit.md#8-aksiyon-tablosu) kayıtlı.
 
 ## Kaynaklar ve kapsam
 
@@ -91,7 +134,7 @@ Yüzdelerin süre paydası 22.291,84 saat. Yeniden kurulan temiz ekran süresini
 
 ### Sözlük v2 ve doğrulanan sonuç
 
-[Sözlük v2](../reports/paper_experiments/target_definition/app_categories_v2.csv) 103 satır içeriyor. 88 paket kaynakla doğrulandı, 44'ü dışlama kapsamında. Doğrulanmamış paketler olay ve atfedilen süre sıralamasındaki ilk 25'er kayıt ve hedef kategoriyle ilişkili olabilecek süre sırasındaki 45 aday üzerinden incelendi. Resmî mağaza, üretici veya tarihsel AOSP kanıtı kullanıldı. Uber, Cabify ve Freenow/mytaxi ulaşım kapsamında. Genel radyo, Skype, Snapchat, müzik tanıma ve çok amaçlı sosyal/video paketleri korundu. Podcast ağırlıklı iVoox kapsamda kaldı. [Skype'ın ürün açıklaması](https://ukstories.microsoft.com/features/the-next-generation-of-skype-is-here-to-help-you-chat-call-and-share/) · [Snapchat Chat 2.0](https://newsroom.snap.com/chat-2.0?lang=en-GB) · [Freenow ve mytaxi](https://www.free-now.com/es/declaracion-de-accesibilidad-del-sitio-web/)
+[Sözlük v2](../reports/paper_experiments/target_definition/app_categories_v2.csv) nihai kayıt sayımında 103 veri satırı içeriyor. 88 paket kaynakla doğrulanmış olarak işaretli, 44'ü dışlama kapsamında. Doğrulanmamış paketler olay ve atfedilen süre sıralamasındaki ilk 25'er kayıt ve hedef kategoriyle ilişkili olabilecek süre sırasındaki 45 aday üzerinden incelendi. Resmî mağaza, üretici veya tarihsel AOSP kanıtı kullanıldı. Uber, Cabify ve Freenow/mytaxi ulaşım kapsamında. Genel radyo, Skype, Snapchat, müzik tanıma ve çok amaçlı sosyal/video paketleri korundu. Podcast ağırlıklı iVoox kapsamda kaldı. [Skype'ın ürün açıklaması](https://ukstories.microsoft.com/features/the-next-generation-of-skype-is-here-to-help-you-chat-call-and-share/) · [Snapchat Chat 2.0](https://newsroom.snap.com/chat-2.0?lang=en-GB) · [Freenow ve mytaxi](https://www.free-now.com/es/declaracion-de-accesibilidad-del-sitio-web/)
 
 ```bash
 .venv/bin/python -B -m src.models.category_targets \

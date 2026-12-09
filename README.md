@@ -6,9 +6,17 @@ Android prototipi, tamamlanan 30 dakikalık dönemdeki telefon etkinliğini kull
 
 **Durum (30 Kasım 2026):** Final demosu için Android prototipi `0.8.2` hazır. **Final sunumu 1 Aralık 2026.**
 
-- **Genel model.** Mobile Phone Use Dataset'teki 342 katılımcıdan uygun bulunan 330'u ile sabit kural, Logistic Regression, Random Forest ve XGBoost karşılaştırıldı. Üç test katında eğitim ve test kullanıcıları ayrı tutuldu. XGBoost'un ortalama test F1 değeri `0.527`, ortalama AP değeri `0.542`. Bu metrikler, olay kayıtlarından tanımlanan yoğun kullanım etiketi (proxy) içindir. [V1 deney sonuçları](reports/model_refinement_dataset_v1/results.json)
-- **Android prototipi.** Fold 1 XGBoost, ONNX ile cihazda çalışır. Genel karar eşiği `0.25`. Kullanıcı isteğe bağlı hatırlatmaları ve günlük karar eşiği uyarlamasını açabilir. Eşik uyarlamasında XGBoost sabit kalır. Skor eşliği ve günlük arka plan işi Pixel 8 emülatöründe doğrulandı. [Model paketi](documents/mobile_model_export.md) · [Android](android/README.md)
-- **Telefon pilotu.** Ayrı değerlendirme döneminde 12 uygun eşleşmenin tamamı Hayır yanıtıydı. Genel `0.25` ile çevrimdışı aday `0.85` aynı kararları verdi. Evet sınıfı F1 değeri hesaplanamadı. Genel model, kişisel örneklere daha fazla ağırlık veren model ve yalnızca kişisel veriyle eğitilen model için 1, 3, 7 ve 14 günlük karşılaştırma açık araştırma konusudur. [Model geliştirme planı](documents/model_development_plan.md)
+- **Tarihsel V1 genel modeli.** Mobile Phone Use Dataset'teki 342 katılımcıdan uygun bulunan 330'u ile sabit kural, Logistic Regression, Random Forest ve XGBoost karşılaştırıldı. Üç test katında eğitim ve test kullanıcıları ayrı tutuldu. XGBoost'un ortalama test F1 değeri `0.527`, ortalama AP değeri `0.542`. Bu metrikler, olay kayıtlarından tanımlanan yoğun kullanım etiketi (proxy) içindir. [V1 deney sonuçları](reports/model_refinement_dataset_v1/results.json)
+- **Android prototipi.** Tarihsel V1 fold 1 XGBoost, ONNX ile cihazda çalışır. Genel karar eşiği `0.25`. Kullanıcı isteğe bağlı hatırlatmaları ve günlük karar eşiği uyarlamasını açabilir. Eşik uyarlamasında XGBoost sabit kalır. Skor eşliği ve günlük arka plan işi Pixel 8 emülatöründe doğrulandı. [Model paketi](documents/mobile_model_export.md) · [Android](android/README.md)
+- **Telefon pilotu.** Ayrı değerlendirme döneminde 12 uygun eşleşmenin tamamı Hayır yanıtıydı. Genel `0.25` ile çevrimdışı aday `0.85` aynı kararları verdi. Evet sınıfı F1 değeri hesaplanamadı. [Model geliştirme planı](documents/model_development_plan.md)
+
+## Nihai çevrimdışı MPU araştırması
+
+Araştırma ve model eğitimi tamamlandı. Nihai deneyler, sıradaki yarım saatin yoğun kullanım vekil hedefini değerlendiriyor. Android prototipi tarihsel V1 modeliyle çalışıyor.
+
+- [Merkezi sonuçlar](documents/mpu_final_results.md) · [Nihai veri hazırlama](documents/mpu_causal_v1.md)
+- [Ana deney](documents/mpu_causal_v1_main_experiment.md) · [Operasyonel duyarlılık](documents/mpu_causal_v1_operational_sensitivity.md) · [Kişiselleştirme](documents/mpu_causal_v1_personalization.md)
+- [Bağımsız nihai denetim](documents/paper_experiments_final_audit.md) · [Yeniden üretim talimatları ve sürüm envanteri](documents/mpu_final_reproduction.md)
 
 ## Nereden başlamalı?
 

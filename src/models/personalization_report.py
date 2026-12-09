@@ -32,7 +32,8 @@ def independent_metrics(frame):
     """Use sklearn and a date-table denominator instead of the primary implementation."""
     actual, predicted = frame.y, frame.prediction
     tn, fp, fn, tp = map(int, confusion_matrix(actual, predicted, labels=[0, 1]).ravel())
-    date = pd.to_datetime(frame.w_start_s + data.WIN_S, unit="s").dt.normalize()
+    date = (frame.prediction_local_day if "prediction_local_day" in frame else
+            pd.to_datetime(frame.w_start_s + data.WIN_S, unit="s").dt.normalize())
     days = frame.assign(date=date)[["uuid", "date"]].drop_duplicates().shape[0]
     ap = float(average_precision_score(actual, frame.score)) if actual.sum() else None
     return {"rows": len(frame), "participant_days": days, "positive_rows": tp + fn,
@@ -305,7 +306,7 @@ def charts(directory, people, lines, coverage):
         ax.set(title=title, xlabel="Kişisel geçmiş (gün)", xticks=data.HISTORIES)
         ax.grid(axis="y", alpha=.22)
     axes[-1].legend(frameon=False)
-    fig.suptitle("Ortak kohort · 124 katılımcı · katmanlı %95 güven aralığı")
+    fig.suptitle(f"Ortak kohort · {people.uuid.nunique()} katılımcı · katmanlı %95 güven aralığı")
     fig.savefig(directory / "performance.png", dpi=180)
     plt.close(fig)
 
